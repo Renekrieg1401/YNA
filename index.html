@@ -79,9 +79,22 @@
     --focus:0 0 0 3px #131B27,0 0 0 6px #E8C39E;
     --shadow:0 1px 1px rgba(0,0,0,.3), 0 18px 36px -20px rgba(0,0,0,.6);
     --shadow-lg:0 1px 1px rgba(0,0,0,.35), 0 28px 50px -22px rgba(0,0,0,.65);
-    --glass:rgba(37,51,73,.76);
-    --glass-strong:rgba(37,51,73,.9);
-    --glass-border:rgba(124,147,184,.3);
+    /* Metallic-Look (Staging-Konzept, René-Direktive "metallic look im Gesamten",
+       Bronze-Metallic + nur Flaechen/Karten nach Rueckfrage) -- --glass/--glass-strong/
+       --glass-border sind die einzige Stelle, von der aus JEDE Karte/Flaeche der Seite
+       (Topic-Cards, Sidebar, Glossar, Toc, Callouts, Checklisten) ihre Farbe bezieht,
+       daher reicht ein Token-Umbau fuer den gesamten Effekt -- keine Einzelselektoren
+       angefasst, kein Risiko eine Stelle zu uebersehen. 3 Gradient-Ebenen: oberer
+      Lichtkante (brushed-metal-Highlight), diagonaler Glanzstreifen, bronze-navy-Grundton. */
+    --glass:
+      linear-gradient(180deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,0) 7%),
+      linear-gradient(115deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,0) 26%, rgba(255,255,255,0) 70%, rgba(255,255,255,.04) 86%, rgba(255,255,255,0) 100%),
+      linear-gradient(145deg, rgba(139,90,43,.20) 0%, rgba(48,63,88,.80) 38%, rgba(26,37,54,.86) 100%);
+    --glass-strong:
+      linear-gradient(180deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,0) 8%),
+      linear-gradient(115deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 26%, rgba(255,255,255,0) 70%, rgba(255,255,255,.06) 86%, rgba(255,255,255,0) 100%),
+      linear-gradient(145deg, rgba(139,90,43,.26) 0%, rgba(48,63,88,.88) 38%, rgba(26,37,54,.92) 100%);
+    --glass-border:rgba(184,115,51,.4);
     --ease:cubic-bezier(.22,1,.36,1);
     --header-h:126px;
   }
@@ -110,8 +123,10 @@
   .skip-link:focus{left:0}
   .gradient-rule{height:6px;border:0;margin:0;position:relative;z-index:2;
     background:linear-gradient(90deg,var(--dust-grey),var(--bone),var(--muted-teal),var(--rosy-taupe),var(--vibrant-coral),var(--dust-grey));
-    background-size:200% 100%;animation:shimmerBar 16s linear infinite}
+    background-size:200% 100%;animation:shimmerBar 16s linear infinite;
+    box-shadow:0 0 18px 1px rgba(184,115,51,.55),0 0 42px 4px rgba(184,115,51,.22)}
   @keyframes shimmerBar{0%{background-position:0% 0}100%{background-position:200% 0}}
+  @media (prefers-reduced-motion: reduce){.gradient-rule{animation:none}}
 
   /* Morphende Hintergrund-Blobs — rein dekorativ, fix positioniert, hinter dem Inhalt */
   /* Mauszeiger-Lichtquelle (Auftrag René 2026-10-04: "wie beim Login-Feld von AERIS Doku") --
@@ -153,7 +168,14 @@
      dennoch umbricht -- dann links statt mit Riesenluecke rechts. */
   @media (max-width:420px){
     .nav-inner{gap:14px}
-    .settings-wrap{margin-left:0}
+    /* Spezifitaets-Fix (2026-11-29, René-Fund per echtem iPhone-Screenshot): die
+       ungebundene Basisregel ".settings-wrap{margin-left:auto}" steht WEITER UNTEN
+       im Stylesheet als dieser Media-Block und gewinnt bei gleicher Spezifitaet
+       (einfacher Klassen-Selektor) per Quellreihenfolge -- das "margin-left:0" hier
+       griff dadurch auf KEINER Bildschirmbreite, trotz des Kommentars der das
+       ausdruecklich als Ziel nennt. Zusammengesetzter Selektor erhoeht die
+       Spezifitaet und erzwingt den Vorrang unabhaengig von der Quellreihenfolge. */
+    .nav-inner .settings-wrap{margin-left:0}
   }
 
   .settings-wrap{position:relative;margin-left:auto}
@@ -180,7 +202,7 @@
   .gsearch-btn:hover{background:#B8733324;color:var(--ink)}
   .gsearch-btn[aria-expanded="true"]{background:var(--primary);color:var(--on-primary)}
   @media print{.gsearch-wrap{display:none!important}}
-  .gsearch-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:60;width:min(360px,calc(100vw - 32px));
+  .gsearch-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:60;width:min(360px,calc(100vw - 32px));
     background:var(--glass-strong);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
     border:1px solid var(--glass-border);border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);
     padding:12px}
@@ -256,8 +278,9 @@
     background:var(--primary);
     border:0;border-radius:99px;padding:9px 16px;display:inline-flex;align-items:center;gap:6px;
     cursor:pointer;-webkit-appearance:none;appearance:none;min-height:44px;text-decoration:none;
-    box-shadow:0 8px 16px -6px rgba(184,115,51,.45);transition:transform .25s var(--ease)}
-  .flyer-btn:hover{transform:translateY(-1px) scale(1.03)}
+    box-shadow:0 8px 16px -6px rgba(184,115,51,.45), 0 0 22px -4px rgba(232,195,158,.4);
+    transition:transform .25s var(--ease), box-shadow .3s ease}
+  .flyer-btn:hover{transform:translateY(-1px) scale(1.03);box-shadow:0 10px 20px -6px rgba(184,115,51,.55), 0 0 32px -2px rgba(232,195,158,.55)}
   .flyer-btn:active{transform:translateY(0) scale(.97)}
   @media print{.flyer-btn{display:none!important}}
   @media (max-width:640px){.flyer-btn span.label{display:none}}
@@ -325,38 +348,78 @@
   .sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(2px);z-index:70}
   @media print{.sidebar-overlay{display:none!important}}
 
-  .sidebar{position:fixed;top:0;left:0;bottom:0;z-index:80;width:300px;max-width:85vw;
-    background:var(--glass-strong);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
-    box-shadow:0 0 60px rgba(0,0,0,.35);display:flex;flex-direction:column;
-    transform:translateX(-100%);transition:transform .32s var(--ease)}
+  /* Glassy-Sidebar-Umbau (Staging-Konzept, René-Referenz: Instagram-Reel "Glassy Sidebar V10",
+     code.xr) -- Bronze/Navy-Variante statt des Blau-Glases im Referenzvideo (René-Entscheidung),
+     schwebende abgerundete Glasflaeche statt randstaendigem Drawer, plus Einklapp-Mechanik auf
+     eine Icon-Leiste (zweiter Zustand aus dem Referenzvideo). Nutzt ausschliesslich bestehende
+     Design-Tokens, keine neuen Markenfarben. */
+  .sidebar{position:fixed;top:14px;left:14px;bottom:14px;z-index:80;width:300px;max-width:85vw;
+    border-radius:26px;overflow:hidden;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 6%),
+      linear-gradient(165deg, var(--dust-grey) 0%, var(--bone) 55%, var(--cream) 100%);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+    display:flex;flex-direction:column;
+    transform:translateX(calc(-100% - 28px));transition:transform .36s var(--ease), width .32s var(--ease)}
   .sidebar[hidden]{display:none!important}
   .sidebar.open{transform:translateX(0)}
+  .sidebar.collapsed{width:84px}
   @media print{.sidebar{display:none!important}}
 
-  .sidebar-head{display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
-    padding:18px 14px 18px 22px;border-bottom:1px solid var(--line)}
-  .sidebar-title{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--ink)}
-  .sidebar-close{display:flex;align-items:center;justify-content:center;width:44px;height:44px;
+  .sidebar-head{display:flex;align-items:center;gap:8px;flex-shrink:0;
+    padding:18px 12px;border-bottom:1px solid var(--glass-border)}
+  .sidebar-title{font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sidebar.collapsed .sidebar-title{display:none}
+  .sidebar-collapse-btn{display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;
+    background:rgba(255,255,255,.08);border:1px solid var(--glass-border);border-radius:99px;color:var(--ink);
+    cursor:pointer;-webkit-appearance:none;transition:background .2s ease,transform .32s var(--ease)}
+  .sidebar-collapse-btn:hover{background:rgba(255,255,255,.18)}
+  .sidebar.collapsed .sidebar-collapse-btn{transform:rotate(180deg)}
+  .sidebar-close{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;margin-left:auto;
     background:transparent;border:0;border-radius:99px;color:var(--text-muted);cursor:pointer;-webkit-appearance:none}
-  .sidebar-close:hover{background:#B8733324;color:var(--ink)}
+  .sidebar-close:hover{background:rgba(255,255,255,.14);color:var(--ink)}
+  .sidebar.collapsed .sidebar-close{display:none}
 
-  .sidebar-body{flex:1;overflow-y:auto;padding:14px 14px 28px;-webkit-overflow-scrolling:touch}
+  .sidebar-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 10px 24px;-webkit-overflow-scrolling:touch}
   .side-group-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--text-muted);margin:20px 10px 6px;padding-top:12px;border-top:1px solid var(--line)}
+    color:var(--text-muted);margin:18px 10px 6px;padding-top:12px;border-top:1px solid var(--glass-border)}
   .side-group-label:first-of-type{border-top:0;padding-top:0}
-  .side-tab{display:block;width:100%;text-align:left;font-family:var(--font-body);font-weight:500;font-size:15px;
-    color:var(--ink);background:transparent;border:0;border-radius:10px;padding:11px 12px;min-height:44px;
-    cursor:pointer;-webkit-appearance:none;line-height:1.35}
-  .side-tab:hover{background:#B8733324}
-  .side-tab[aria-current="page"]{background:var(--primary);color:var(--on-primary);font-weight:700}
+  .sidebar.collapsed .side-group-label{height:1px;margin:10px 18px;padding:0;overflow:hidden;color:transparent}
+  .side-tab{display:flex;align-items:center;gap:11px;width:100%;text-align:left;font-family:var(--font-body);
+    font-weight:500;font-size:15px;color:var(--ink);background:transparent;border:0;border-radius:12px;
+    padding:10px 12px;min-height:44px;cursor:pointer;-webkit-appearance:none;line-height:1.3;
+    transition:background .2s ease}
+  .side-tab:hover{background:rgba(255,255,255,.08)}
+  .side-tab[aria-current="page"]{background:var(--ink);color:var(--cream);font-weight:700;
+    box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
   .side-tab-start{font-weight:700;margin-bottom:4px}
+
+  .side-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;background:var(--primary)}
+  .side-label{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .sidebar.collapsed .side-tab{justify-content:center;padding:10px}
+  .sidebar.collapsed .side-label{display:none}
+
+  /* Gruppenfarben der Einklapp-Leiste -- mechanisch aus den bestehenden Bronze/Navy-Token
+     abgeleitet (teils color-mix), keine neu erfundenen Markenfarben. */
+  .side-tab[data-group="start"] .side-dot{background:var(--vibrant-coral)}
+  .side-tab[data-group="grundlagen"] .side-dot{background:var(--dust-grey);box-shadow:0 0 0 1px var(--glass-border)}
+  .side-tab[data-group="alltag"] .side-dot{background:var(--muted-teal)}
+  .side-tab[data-group="besondere"] .side-dot{background:var(--rosy-taupe)}
+  .side-tab[data-group="recht"] .side-dot{background:var(--bone);box-shadow:0 0 0 1px var(--glass-border)}
+  .side-tab[data-group="geld"] .side-dot{background:color-mix(in srgb, var(--dust-grey) 55%, var(--rosy-taupe) 45%)}
+  .side-tab[data-group="angehoerige"] .side-dot{background:color-mix(in srgb, var(--muted-teal) 55%, var(--bone) 45%)}
+  .side-tab[data-group="werkzeuge"] .side-dot{background:color-mix(in srgb, var(--vibrant-coral) 55%, var(--dust-grey) 45%)}
 
   .entry-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .entry-btn{font-family:var(--font-body);font-weight:700;font-size:15px;color:var(--ink);
     background:rgba(184,115,51,.28);border:2px solid var(--teal-300);border-radius:99px;
     padding:13px 20px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;
-    -webkit-appearance:none;appearance:none;box-shadow:0 4px 16px rgba(0,0,0,.45);transition:transform .3s var(--ease),background .25s ease,border-color .25s ease}
-  .entry-btn:hover{background:rgba(184,115,51,.45);border-color:var(--primary);transform:translateY(-2px)}
+    -webkit-appearance:none;appearance:none;box-shadow:0 4px 16px rgba(0,0,0,.45);transition:transform .3s var(--ease),background .25s ease,border-color .25s ease,box-shadow .3s ease}
+  .entry-btn:hover{background:rgba(184,115,51,.45);border-color:var(--primary);transform:translateY(-2px);
+    box-shadow:0 4px 16px rgba(0,0,0,.45),0 0 26px -4px rgba(184,115,51,.6)}
   .entry-btn .num{font-family:var(--font-mono);color:var(--teal-300);font-weight:700} /* aktuell ungenutzt (kein <span class="num"> wird gerendert) — bei Wiederverwendung: Kontrast gegen Composite-Hintergrund neu prüfen */
   .situation-btn[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
   .situation-btn[aria-pressed="true"] .num{color:var(--on-primary)}
@@ -417,7 +480,8 @@
   .topic-card[hidden]{display:none!important}
   .topic-card:hover{transform:translateY(-6px) rotate(-.4deg);background:var(--glass-strong);box-shadow:var(--shadow-lg)}
   .topic-card .ic{width:11px;height:11px;border-radius:99px;flex-shrink:0;margin-bottom:2px;
-    box-shadow:0 2px 5px -1px rgba(0,0,0,.4)}
+    box-shadow:0 2px 5px -1px rgba(0,0,0,.4);transition:box-shadow .35s ease}
+  .topic-card:hover .ic{box-shadow:0 2px 5px -1px rgba(0,0,0,.4),0 0 14px 2px rgba(184,115,51,.65)}
   .topic-card h3{font-size:1.05rem;margin:0;color:var(--ink)}
   .topic-card p{margin:0;font-size:14.5px;color:var(--text-muted)}
 
@@ -632,6 +696,21 @@
 
   .next-nav{margin-top:48px;padding-top:24px;border-top:1px solid rgba(124,147,184,.1);display:flex;justify-content:flex-end}
   .version-note{font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);margin-top:24px;display:block}
+  /* René-Auftrag 2026-11-29: 5 einzelne Social-Media-Share-Buttons im Footer
+     zu einem Sammel-Button gebündelt -- gleiches Dropdown-Muster wie
+     .gsearch-wrap/.settings-wrap oben, nur nach OBEN öffnend (Footer sitzt
+     am Seitenende, ein nach unten öffnendes Panel liefe sonst oft aus dem
+     sichtbaren Bereich hinaus). */
+  .social-wrap{position:relative;display:inline-block}
+  .social-panel{position:absolute;bottom:calc(100% + 8px);left:0;z-index:60;min-width:190px;
+    display:flex;flex-direction:column;gap:6px;
+    background:var(--glass-strong);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+    border:1px solid var(--glass-border);border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);padding:10px;
+    opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px) scale(.97);
+    transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s}
+  .social-panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+  @media (prefers-reduced-motion: reduce){.social-panel{transition:none}}
+  .social-panel .legal-btn{width:100%}
   .legal-btn{font-family:var(--font-body);font-weight:600;font-size:13.5px;color:var(--text-muted);
     background:rgba(37,51,73,.5);border:1px solid var(--glass-border);border-radius:99px;
     padding:11px 17px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;
@@ -683,8 +762,13 @@
     background:linear-gradient(100deg,#8A8F99 0%,#F5F6F8 22%,#C8CDD6 38%,#8A8F99 52%,#F5F6F8 68%,#C8CDD6 84%,#8A8F99 100%);
     background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
   .header-brand{display:flex;flex-direction:column;align-items:flex-start;gap:0;font-family:var(--font-brand)}
-  .header-brand .main{font-weight:800;font-size:17px;letter-spacing:-.01em}
+  .header-brand .main{font-weight:800;font-size:21px;letter-spacing:-.01em}
   .header-brand .sub{font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--rosy-taupe)}
+  /* René-Fund 2026-11-29 (echtes Mac-Screenshot): Logo+Wortmarke wirkten neben den
+     neu bronze-gegloowten Notfall-/Flyer-Buttons unterproportioniert -- Logo 30->40px,
+     Wortmarke 17->21px vergrössert, plus denselben Bronze-Glow wie die Buttons, damit
+     die Markenfläche optisch gleichwertig neben den CTAs steht. */
+  .nav-logo-glow{filter:drop-shadow(0 0 10px rgba(184,115,51,.55)) drop-shadow(0 0 22px rgba(232,195,158,.3))}
 </style>
 </head>
 <body>
@@ -703,7 +787,7 @@
     </button>
     <button type="button" class="nav-brand" onclick="jump('start')" aria-label="Pflege-Faktencheck — zum Seitenanfang">
       <!-- Eigenes Pflege-Faktencheck-Logo: Herz (Pflege) mit Haken (verifizierte Fakten), Bronze-Verlauf. -->
-      <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true">
+      <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" class="nav-logo-glow">
         <defs><linearGradient id="pfLogo" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#6B4423"/><stop offset="50%" stop-color="#B87333"/><stop offset="100%" stop-color="#E8C39E"/>
         </linearGradient></defs>
@@ -714,6 +798,14 @@
       </svg>
       <span class="header-brand"><span class="main aeris-wortmarke">Pflege-Faktencheck</span></span>
     </button>
+    <button type="button" class="notfall-btn" onclick="openNotfall()">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><line x1="12" y1="9" x2="12" y2="13.5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor" stroke="none"/></svg>
+      Notfall
+    </button>
+    <a class="flyer-btn" href="/flyer-pflege-faktencheck.pdf" download target="_blank" rel="noopener" aria-label="Flyer als PDF herunterladen">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>
+      <span class="label"><span data-i18n="de">Flyer (PDF)</span><span data-i18n="en" hidden>Flyer (PDF)</span></span>
+    </a>
     <div class="gsearch-wrap">
       <button type="button" class="gsearch-btn" id="gsearch-btn" onclick="toggleGlobalSearch()" aria-expanded="false" aria-haspopup="true" aria-label="Website durchsuchen">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -723,14 +815,6 @@
         <div class="gsearch-results" id="gsearch-results"></div>
       </div>
     </div>
-    <button type="button" class="notfall-btn" onclick="openNotfall()">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><line x1="12" y1="9" x2="12" y2="13.5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor" stroke="none"/></svg>
-      Notfall
-    </button>
-    <a class="flyer-btn" href="/flyer-pflege-faktencheck.pdf" download target="_blank" rel="noopener" aria-label="Flyer als PDF herunterladen">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>
-      <span class="label"><span data-i18n="de">Flyer (PDF)</span><span data-i18n="en" hidden>Flyer (PDF)</span></span>
-    </a>
     <div class="settings-wrap">
       <button type="button" class="settings-btn" id="settings-btn" onclick="toggleSettings()" aria-expanded="false" aria-haspopup="true" aria-label="Einstellungen: Schriftgröße und Sprache">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -765,63 +849,66 @@
 <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar(false)" hidden></div>
 <nav class="sidebar" id="sidebar" aria-label="Themen-Navigation" hidden>
   <div class="sidebar-head">
+    <button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn" onclick="toggleSidebarCollapsed()" aria-pressed="false" aria-label="Seitenleiste einklappen">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
     <span class="sidebar-title"><span data-i18n="de">Themen</span><span data-i18n="en" hidden>Topics</span></span>
     <button type="button" class="sidebar-close" onclick="toggleSidebar(false)" aria-label="Menü schließen">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
     </button>
   </div>
   <div class="sidebar-body">
-    <button type="button" class="side-tab side-tab-start" data-topic="start" onclick="jump('start')"><span data-i18n="de">Start</span><span data-i18n="en" hidden>Home</span></button>
+    <button type="button" class="side-tab side-tab-start" data-topic="start" onclick="jump('start')" data-group="start"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Start</span><span data-i18n="en" hidden>Home</span></span></button>
 
     <p class="side-group-label"><span data-i18n="de">Grundlagen</span><span data-i18n="en" hidden>Basics</span></p>
-    <button type="button" class="side-tab" data-topic="pflegegrad" onclick="jump('pflegegrad')"><span data-i18n="de">Pflegegrad</span><span data-i18n="en" hidden>The care level</span></button>
-    <button type="button" class="side-tab" data-topic="leistungen" onclick="jump('leistungen')"><span data-i18n="de">Pflegegeld &amp; Leistungen</span><span data-i18n="en" hidden>Care allowance &amp; benefits</span></button>
-    <button type="button" class="side-tab" data-topic="versorgungsformen" onclick="jump('versorgungsformen')"><span data-i18n="de">Versorgungsformen</span><span data-i18n="en" hidden>Forms of care</span></button>
+    <button type="button" class="side-tab" data-topic="pflegegrad" onclick="jump('pflegegrad')" data-group="grundlagen"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Pflegegrad</span><span data-i18n="en" hidden>The care level</span></span></button>
+    <button type="button" class="side-tab" data-topic="leistungen" onclick="jump('leistungen')" data-group="grundlagen"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Pflegegeld &amp; Leistungen</span><span data-i18n="en" hidden>Care allowance &amp; benefits</span></span></button>
+    <button type="button" class="side-tab" data-topic="versorgungsformen" onclick="jump('versorgungsformen')" data-group="grundlagen"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Versorgungsformen</span><span data-i18n="en" hidden>Forms of care</span></span></button>
 
     <p class="side-group-label"><span data-i18n="de">Alltag zu Hause</span><span data-i18n="en" hidden>Daily life at home</span></p>
-    <button type="button" class="side-tab" data-topic="entlastungsbetrag" onclick="jump('entlastungsbetrag')"><span data-i18n="de">Entlastungsbetrag</span><span data-i18n="en" hidden>Relief allowance</span></button>
-    <button type="button" class="side-tab" data-topic="hilfsmittel" onclick="jump('hilfsmittel')"><span data-i18n="de">Pflegehilfsmittel</span><span data-i18n="en" hidden>Care aids</span></button>
-    <button type="button" class="side-tab" data-topic="ersatzpflege" onclick="jump('ersatzpflege')"><span data-i18n="de">Verhinderungs-/Kurzzeitpflege</span><span data-i18n="en" hidden>Respite &amp; short-term care</span></button>
-    <button type="button" class="side-tab" data-topic="zuhause" onclick="jump('zuhause')"><span data-i18n="de">Zuhause organisieren</span><span data-i18n="en" hidden>Organising care at home</span></button>
-    <button type="button" class="side-tab" data-topic="pflegedienst" onclick="jump('pflegedienst')"><span data-i18n="de">Pflegedienst finden</span><span data-i18n="en" hidden>Finding a care service</span></button>
-    <button type="button" class="side-tab" data-topic="hausnotruf" onclick="jump('hausnotruf')"><span data-i18n="de">Hausnotruf</span><span data-i18n="en" hidden>Emergency call system</span></button>
-    <button type="button" class="side-tab" data-topic="wohnraum" onclick="jump('wohnraum')"><span data-i18n="de">Wohnraum gestalten</span><span data-i18n="en" hidden>Adapting the home</span></button>
-    <button type="button" class="side-tab" data-topic="mobilitaet" onclick="jump('mobilitaet')"><span data-i18n="de">Mobilität &amp; Teilhabe</span><span data-i18n="en" hidden>Mobility &amp; participation</span></button>
-    <button type="button" class="side-tab" data-topic="dipa" onclick="jump('dipa')"><span data-i18n="de">Digitale Pflegeanwendungen</span><span data-i18n="en" hidden>Digital care applications</span></button>
+    <button type="button" class="side-tab" data-topic="entlastungsbetrag" onclick="jump('entlastungsbetrag')" data-group="alltag"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Entlastungsbetrag</span><span data-i18n="en" hidden>Relief allowance</span></span></button>
+    <button type="button" class="side-tab" data-topic="hilfsmittel" onclick="jump('hilfsmittel')" data-group="alltag"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Pflegehilfsmittel</span><span data-i18n="en" hidden>Care aids</span></span></button>
+    <button type="button" class="side-tab" data-topic="ersatzpflege" onclick="jump('ersatzpflege')" data-group="alltag"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Verhinderungs-/Kurzzeitpflege</span><span data-i18n="en" hidden>Respite &amp; short-term care</span></span></button>
+    <button type="button" class="side-tab" data-topic="zuhause" onclick="jump('zuhause')" data-group="alltag"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Zuhause organisieren</span><span data-i18n="en" hidden>Organising care at home</span></span></button>
+    <button type="button" class="side-tab" data-topic="pflegedienst" onclick="jump('pflegedienst')" data-group="alltag"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Pflegedienst finden</span><span data-i18n="en" hidden>Finding a care service</span></span></button>
+    <button type="button" class="side-tab" data-topic="hausnotruf" onclick="jump('hausnotruf')" data-group="alltag"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Hausnotruf</span><span data-i18n="en" hidden>Emergency call system</span></span></button>
+    <button type="button" class="side-tab" data-topic="wohnraum" onclick="jump('wohnraum')" data-group="alltag"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Wohnraum gestalten</span><span data-i18n="en" hidden>Adapting the home</span></span></button>
+    <button type="button" class="side-tab" data-topic="mobilitaet" onclick="jump('mobilitaet')" data-group="alltag"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Mobilität &amp; Teilhabe</span><span data-i18n="en" hidden>Mobility &amp; participation</span></span></button>
+    <button type="button" class="side-tab" data-topic="dipa" onclick="jump('dipa')" data-group="alltag"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Digitale Pflegeanwendungen</span><span data-i18n="en" hidden>Digital care applications</span></span></button>
 
     <p class="side-group-label"><span data-i18n="de">Besondere Situationen</span><span data-i18n="en" hidden>Special situations</span></p>
-    <button type="button" class="side-tab" data-topic="demenz" onclick="jump('demenz')"><span data-i18n="de">Demenz</span><span data-i18n="en" hidden>Dementia</span></button>
-    <button type="button" class="side-tab" data-topic="pflege-kinder" onclick="jump('pflege-kinder')"><span data-i18n="de">Pflege bei Kindern</span><span data-i18n="en" hidden>Care for children</span></button>
-    <button type="button" class="side-tab" data-topic="krankenhaus" onclick="jump('krankenhaus')"><span data-i18n="de">Nach dem Krankenhaus</span><span data-i18n="en" hidden>After hospital</span></button>
-    <button type="button" class="side-tab" data-topic="reha" onclick="jump('reha')"><span data-i18n="de">Reha vor Pflege</span><span data-i18n="en" hidden>Rehab before care</span></button>
-    <button type="button" class="side-tab" data-topic="hospiz" onclick="jump('hospiz')"><span data-i18n="de">Hospiz &amp; Palliativ</span><span data-i18n="en" hidden>Hospice &amp; palliative care</span></button>
-    <button type="button" class="side-tab" data-topic="pflegewg" onclick="jump('pflegewg')"><span data-i18n="de">Pflege-WG</span><span data-i18n="en" hidden>Care-sharing flat</span></button>
-    <button type="button" class="side-tab" data-topic="umzug-pflegeheim" onclick="jump('umzug-pflegeheim')"><span data-i18n="de">Umzug ins Pflegeheim</span><span data-i18n="en" hidden>Moving into a care home</span></button>
+    <button type="button" class="side-tab" data-topic="demenz" onclick="jump('demenz')" data-group="besondere"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Demenz</span><span data-i18n="en" hidden>Dementia</span></span></button>
+    <button type="button" class="side-tab" data-topic="pflege-kinder" onclick="jump('pflege-kinder')" data-group="besondere"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Pflege bei Kindern</span><span data-i18n="en" hidden>Care for children</span></span></button>
+    <button type="button" class="side-tab" data-topic="krankenhaus" onclick="jump('krankenhaus')" data-group="besondere"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Nach dem Krankenhaus</span><span data-i18n="en" hidden>After hospital</span></span></button>
+    <button type="button" class="side-tab" data-topic="reha" onclick="jump('reha')" data-group="besondere"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Reha vor Pflege</span><span data-i18n="en" hidden>Rehab before care</span></span></button>
+    <button type="button" class="side-tab" data-topic="hospiz" onclick="jump('hospiz')" data-group="besondere"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Hospiz &amp; Palliativ</span><span data-i18n="en" hidden>Hospice &amp; palliative care</span></span></button>
+    <button type="button" class="side-tab" data-topic="pflegewg" onclick="jump('pflegewg')" data-group="besondere"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Pflege-WG</span><span data-i18n="en" hidden>Care-sharing flat</span></span></button>
+    <button type="button" class="side-tab" data-topic="umzug-pflegeheim" onclick="jump('umzug-pflegeheim')" data-group="besondere"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Umzug ins Pflegeheim</span><span data-i18n="en" hidden>Moving into a care home</span></span></button>
 
     <p class="side-group-label"><span data-i18n="de">Recht &amp; Vorsorge</span><span data-i18n="en" hidden>Legal &amp; advance planning</span></p>
-    <button type="button" class="side-tab" data-topic="vorsorge" onclick="jump('vorsorge')"><span data-i18n="de">Vorsorge &amp; Vollmacht</span><span data-i18n="en" hidden>Advance directives &amp; power of attorney</span></button>
-    <button type="button" class="side-tab" data-topic="gdb" onclick="jump('gdb')"><span data-i18n="de">Schwerbehindertenausweis</span><span data-i18n="en" hidden>Disability ID card</span></button>
-    <button type="button" class="side-tab" data-topic="widerspruch-detail" onclick="jump('widerspruch-detail')"><span data-i18n="de">Bescheid anfechten</span><span data-i18n="en" hidden>Challenging a decision</span></button>
+    <button type="button" class="side-tab" data-topic="vorsorge" onclick="jump('vorsorge')" data-group="recht"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Vorsorge &amp; Vollmacht</span><span data-i18n="en" hidden>Advance directives &amp; power of attorney</span></span></button>
+    <button type="button" class="side-tab" data-topic="gdb" onclick="jump('gdb')" data-group="recht"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Schwerbehindertenausweis</span><span data-i18n="en" hidden>Disability ID card</span></span></button>
+    <button type="button" class="side-tab" data-topic="widerspruch-detail" onclick="jump('widerspruch-detail')" data-group="recht"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Bescheid anfechten</span><span data-i18n="en" hidden>Challenging a decision</span></span></button>
 
     <p class="side-group-label"><span data-i18n="de">Geld &amp; Absicherung</span><span data-i18n="en" hidden>Money &amp; financial protection</span></p>
-    <button type="button" class="side-tab" data-topic="steuer" onclick="jump('steuer')"><span data-i18n="de">Steuerliche Entlastung</span><span data-i18n="en" hidden>Tax relief</span></button>
-    <button type="button" class="side-tab" data-topic="rente" onclick="jump('rente')"><span data-i18n="de">Rente für Pflegende</span><span data-i18n="en" hidden>Pension for carers</span></button>
-    <button type="button" class="side-tab" data-topic="elternunterhalt" onclick="jump('elternunterhalt')"><span data-i18n="de">Elternunterhalt</span><span data-i18n="en" hidden>Child support for parents</span></button>
-    <button type="button" class="side-tab" data-topic="hilfe-zur-pflege" onclick="jump('hilfe-zur-pflege')"><span data-i18n="de">Hilfe zur Pflege</span><span data-i18n="en" hidden>Social care assistance</span></button>
-    <button type="button" class="side-tab" data-topic="haushaltshilfe-sozialamt" onclick="jump('haushaltshilfe-sozialamt')"><span data-i18n="de">Haushaltshilfe über das Sozialamt</span><span data-i18n="en" hidden>Household help via the welfare office</span></button>
-    <button type="button" class="side-tab" data-topic="schonvermoegen" onclick="jump('schonvermoegen')"><span data-i18n="de">Schonvermögen</span><span data-i18n="en" hidden>Protected assets</span></button>
-    <button type="button" class="side-tab" data-topic="pflegezusatz" onclick="jump('pflegezusatz')"><span data-i18n="de">Pflegezusatzversicherung</span><span data-i18n="en" hidden>Supplemental care insurance</span></button>
+    <button type="button" class="side-tab" data-topic="steuer" onclick="jump('steuer')" data-group="geld"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Steuerliche Entlastung</span><span data-i18n="en" hidden>Tax relief</span></span></button>
+    <button type="button" class="side-tab" data-topic="rente" onclick="jump('rente')" data-group="geld"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Rente für Pflegende</span><span data-i18n="en" hidden>Pension for carers</span></span></button>
+    <button type="button" class="side-tab" data-topic="elternunterhalt" onclick="jump('elternunterhalt')" data-group="geld"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Elternunterhalt</span><span data-i18n="en" hidden>Child support for parents</span></span></button>
+    <button type="button" class="side-tab" data-topic="hilfe-zur-pflege" onclick="jump('hilfe-zur-pflege')" data-group="geld"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Hilfe zur Pflege</span><span data-i18n="en" hidden>Social care assistance</span></span></button>
+    <button type="button" class="side-tab" data-topic="haushaltshilfe-sozialamt" onclick="jump('haushaltshilfe-sozialamt')" data-group="geld"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Haushaltshilfe über das Sozialamt</span><span data-i18n="en" hidden>Household help via the welfare office</span></span></button>
+    <button type="button" class="side-tab" data-topic="schonvermoegen" onclick="jump('schonvermoegen')" data-group="geld"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Schonvermögen</span><span data-i18n="en" hidden>Protected assets</span></span></button>
+    <button type="button" class="side-tab" data-topic="pflegezusatz" onclick="jump('pflegezusatz')" data-group="geld"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Pflegezusatzversicherung</span><span data-i18n="en" hidden>Supplemental care insurance</span></span></button>
 
     <p class="side-group-label"><span data-i18n="de">Für Angehörige selbst</span><span data-i18n="en" hidden>For family carers themselves</span></p>
-    <button type="button" class="side-tab" data-topic="pflegezeit" onclick="jump('pflegezeit')"><span data-i18n="de">Pflegezeit &amp; Beruf</span><span data-i18n="en" hidden>Care leave &amp; work</span></button>
-    <button type="button" class="side-tab" data-topic="angehoerige-staerken" onclick="jump('angehoerige-staerken')"><span data-i18n="de">Wenn die Kraft nachlässt</span><span data-i18n="en" hidden>When your strength runs low</span></button>
+    <button type="button" class="side-tab" data-topic="pflegezeit" onclick="jump('pflegezeit')" data-group="angehoerige"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Pflegezeit &amp; Beruf</span><span data-i18n="en" hidden>Care leave &amp; work</span></span></button>
+    <button type="button" class="side-tab" data-topic="angehoerige-staerken" onclick="jump('angehoerige-staerken')" data-group="angehoerige"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Wenn die Kraft nachlässt</span><span data-i18n="en" hidden>When your strength runs low</span></span></button>
 
     <p class="side-group-label"><span data-i18n="de">Werkzeuge</span><span data-i18n="en" hidden>Tools</span></p>
-    <button type="button" class="side-tab" data-topic="glossar" onclick="jump('glossar')"><span data-i18n="de">Fachbegriffe A–Z</span><span data-i18n="en" hidden>Glossary A–Z</span></button>
-    <button type="button" class="side-tab" data-topic="rechner" onclick="jump('rechner')"><span data-i18n="de">Leistungs-Rechner</span><span data-i18n="en" hidden>Benefit calculator</span></button>
-    <button type="button" class="side-tab" data-topic="fahrplan" onclick="jump('fahrplan')"><span data-i18n="de">Antrags-Fahrplan</span><span data-i18n="en" hidden>Application roadmap</span></button>
-    <button type="button" class="side-tab" data-topic="faq" onclick="jump('faq')"><span data-i18n="de">Häufige Fragen</span><span data-i18n="en" hidden>Frequently asked questions</span></button>
-    <button type="button" class="side-tab" data-topic="ueber-mich" onclick="jump('ueber-mich')"><span data-i18n="de">Über mich</span><span data-i18n="en" hidden>About me</span></button>
+    <button type="button" class="side-tab" data-topic="glossar" onclick="jump('glossar')" data-group="werkzeuge"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Fachbegriffe A–Z</span><span data-i18n="en" hidden>Glossary A–Z</span></span></button>
+    <button type="button" class="side-tab" data-topic="rechner" onclick="jump('rechner')" data-group="werkzeuge"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Leistungs-Rechner</span><span data-i18n="en" hidden>Benefit calculator</span></span></button>
+    <button type="button" class="side-tab" data-topic="fahrplan" onclick="jump('fahrplan')" data-group="werkzeuge"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Antrags-Fahrplan</span><span data-i18n="en" hidden>Application roadmap</span></span></button>
+    <button type="button" class="side-tab" data-topic="faq" onclick="jump('faq')" data-group="werkzeuge"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Häufige Fragen</span><span data-i18n="en" hidden>Frequently asked questions</span></span></button>
+    <button type="button" class="side-tab" data-topic="ueber-mich" onclick="jump('ueber-mich')" data-group="werkzeuge"><span class="side-dot" aria-hidden="true"></span><span class="side-label"><span data-i18n="de">Über mich</span><span data-i18n="en" hidden>About me</span></span></button>
   </div>
 </nav>
 
@@ -3222,11 +3309,18 @@
   <div class="sources">Beträge gemäß Bekanntmachung der SGB-XI-Beträge vom 14.11.2024 (seit 01.01.2025); gemeinsamer Jahresbetrag Verhinderungs-/Kurzzeitpflege (§ 42a SGB XI) seit 01.07.2025.</div>
   <div class="sources" style="margin-top:10px">Diesen Ratgeber teilen:</div>
   <div class="legal-row" style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px">
-    <button type="button" class="legal-btn" onclick="shareUrl('whatsapp')"><span class="icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 20l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>WhatsApp</button>
-    <button type="button" class="legal-btn" onclick="shareUrl('facebook')"><span class="icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span>Facebook</button>
-    <button type="button" class="legal-btn" onclick="shareUrl('twitter')"><span class="icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></span>X</button>
-    <button type="button" class="legal-btn" onclick="shareUrl('threads')"><span class="icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 8a5 5 0 0 0 0 10c2.5 0 4.5-1.3 4.5-4 0-2-1.5-3-3.5-3-1.5 0-2.5.8-2.5 2"/></svg></span>Threads</button>
-    <button type="button" class="legal-btn" onclick="shareUrl('instagram', this)"><span class="icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>Instagram</button>
+    <div class="social-wrap">
+      <button type="button" class="legal-btn" id="social-btn" onclick="toggleSocial()" aria-expanded="false" aria-haspopup="true">
+        <span class="icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg></span>Social Media
+      </button>
+      <div class="social-panel" id="social-panel">
+        <button type="button" class="legal-btn" onclick="shareUrl('whatsapp')"><span class="icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 20l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>WhatsApp</button>
+        <button type="button" class="legal-btn" onclick="shareUrl('facebook')"><span class="icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span>Facebook</button>
+        <button type="button" class="legal-btn" onclick="shareUrl('twitter')"><span class="icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></span>X</button>
+        <button type="button" class="legal-btn" onclick="shareUrl('threads')"><span class="icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 8a5 5 0 0 0 0 10c2.5 0 4.5-1.3 4.5-4 0-2-1.5-3-3.5-3-1.5 0-2.5.8-2.5 2"/></svg></span>Threads</button>
+        <button type="button" class="legal-btn" onclick="shareUrl('instagram', this)"><span class="icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>Instagram</button>
+      </div>
+    </div>
   </div>
   <div class="legal-row" style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px">
     <button type="button" class="legal-btn" onclick="openLegal()"><span class="icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></span>Rechtsgrundlage</button>
@@ -3376,6 +3470,23 @@
       setTimeout(function(){ sidebar.hidden = true; overlay.hidden = true; }, 320);
     }
   }
+
+  function toggleSidebarCollapsed(force){
+    var sidebar = document.getElementById('sidebar');
+    var btn = document.getElementById('sidebar-collapse-btn');
+    if (!sidebar || !btn) return;
+    var collapsed = (typeof force === 'boolean') ? force : !sidebar.classList.contains('collapsed');
+    sidebar.classList.toggle('collapsed', collapsed);
+    btn.setAttribute('aria-pressed', collapsed ? 'true' : 'false');
+    btn.setAttribute('aria-label', collapsed ? 'Seitenleiste ausklappen' : 'Seitenleiste einklappen');
+    try { localStorage.setItem('pfkSidebarCollapsed', collapsed ? '1' : '0'); } catch(e){}
+  }
+  (function(){
+    try {
+      if (localStorage.getItem('pfkSidebarCollapsed') === '1') toggleSidebarCollapsed(true);
+    } catch(e){}
+  })();
+
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape') toggleSidebar(false);
   });
@@ -3396,6 +3507,22 @@
   });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape') toggleSettings(false);
+  });
+
+  function toggleSocial(force){
+    var btn = document.getElementById('social-btn');
+    var panel = document.getElementById('social-panel');
+    if (!btn || !panel) return;
+    var show = (typeof force === 'boolean') ? force : !panel.classList.contains('open');
+    panel.classList.toggle('open', show);
+    btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+  }
+  document.addEventListener('click', function(e){
+    var wrap = document.querySelector('.social-wrap');
+    if (wrap && !wrap.contains(e.target)) toggleSocial(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') toggleSocial(false);
   });
 
   // René-Auftrag 2026-11-27: globale Suchleiste (Lupe im Header) -- im
@@ -4207,6 +4334,21 @@
     } catch (e) { return false; }
   })();
   function pfkTestmodusSuffix(){ return PFK_TESTMODUS ? '&rktest=1' : ''; }
+
+  // René-Fund 2026-11-29: Downloads (reine <a href download>-Links) laufen
+  // NIE durch JS -- anders als Share-/Dauer-Beacons kann hier kein sendBeacon
+  // den rktest-Marker anhaengen. Die feste BEKANNTE_IPS-Liste greift nur bei
+  // genau den 2 hinterlegten IPs -- jeder Testklick von einer dritten IP
+  // (anderes Netz, Apple Private Relay-Rotation) wurde bislang faelschlich
+  // als echter Download gezaehlt. Fix: Download-Links im Testmodus bereits
+  // beim Laden um "?rktest=1" ergaenzen, nginx ignoriert Query-Strings bei
+  // statischen Dateien -- Download selbst bleibt unveraendert funktionsfaehig.
+  if (PFK_TESTMODUS) {
+    document.querySelectorAll('a[download]').forEach(function(a){
+      var sep = a.getAttribute('href').indexOf('?') === -1 ? '?' : '&';
+      a.setAttribute('href', a.getAttribute('href') + sep + 'rktest=1');
+    });
+  }
 
   // Verweildauer-Messung (René-Auftrag 2026-11-16) -- bewusst OHNE Drittanbieter-
   // Analytics/Tracking-Pixel: einmalig beim Verlassen der Seite die vergangene Zeit

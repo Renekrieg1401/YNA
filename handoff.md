@@ -1582,3 +1582,141 @@ HTML).
   prüfen → nach Renés Freigabe per `scp` zusätzlich nach
   `/var/www/pflege-fakten/` (Produktion) deployen. Beide Verzeichnisse
   bleiben danach bewusst unabhängig (kein Sync-Skript).
+
+## Nachtrag 2026-11-29 (3) — Glassy Sidebar + Bronze-Glow NUR auf Staging (Claude direkt, Score 6/10, René-Direktive "in der Kopie nachbauen")
+- **[ERLEDIGT]:** René legte 4 Instagram-Reel-Screenshots vor ("Glassy Sidebar
+  V10", code.xr) — 3 Rückfragen gestellt (Design-Entscheidungs-Ausnahme, s.
+  Root-CLAUDE.md), alle 3 im empfohlenen Sinn beantwortet: Bronze/Navy statt
+  Blau-Glas, beide Zustände (ausgeklappt + Icon-Leiste), 4. Screenshot
+  ("Admin Dashboard V2") bewusst NICHT einbezogen (anderes Reel).
+- **[ERLEDIGT]:** Bestehende `.sidebar`-Themen-Navigation (bisher flacher
+  randständiger Drawer) zu schwebender, abgerundeter Glas-Fläche umgebaut
+  (nur bestehende Design-Tokens, keine neuen Markenfarben) + neue Einklapp-
+  Mechanik (`toggleSidebarCollapsed()`, localStorage-persistiert): alle 37
+  Themen-Buttons per Python-Skript auf `data-group`+Farbpunkt umgestellt
+  (8 Gruppen, 5 Farben direkt aus bestehenden Tokens, 3 weitere mechanisch
+  per `color-mix()` abgeleitet — keine neue Farbe erfunden).
+- **[ERLEDIGT] Bronze-Glow** (separater René-Zuruf währenddessen "mehr Leben
+  in die Seite"): Glow-Box-Shadows auf Download/Flyer-Button, Entry-Buttons
+  (Situationswahl), Topic-Card-Punkte (bei Hover), aktiver Sidebar-Pill und
+  die animierte Top-Leiste (`.gradient-rule`) ergänzt — ausschließlich mit
+  bereits vorhandenen Bronze-Tönen (`rgba(184,115,51,*)`/`rgba(232,195,158,*)`).
+  Notfall-Button bewusst NICHT angefasst (bleibt laut bestehender Direktive
+  rein rot).
+- **[ERLEDIGT] Verifikation:** JS-Syntaxcheck sauber (`node --check` auf
+  extrahierte Script-Blöcke), HTML button-Tags ausbalanciert (38/38) im
+  Sidebar-Bereich, Playwright-Lauf gegen die echte Staging-URL (beide
+  Sidebar-Zustände + Glow-Bereich per Screenshot bestätigt, 0 neue
+  Konsolenfehler — die einzigen 404s sind vorbestehende, auch auf Produktion
+  fehlende Favicon-Dateien, nicht durch diese Änderung verursacht).
+- **[KORREKTUR-POTENZIAL, bewusst nicht gelöst]:** `index.html` im lokalen
+  Repo enthält diesen Stand bereits (nötig, um ihn auf Staging zu deployen),
+  ist aber noch NICHT committed/gepusht und NICHT auf die Produktionsseite
+  (`/var/www/pflege-fakten/`) deployed — bewusste Abweichung vom sonstigen
+  "immer direkt committen+pushen"-Standard dieses Repos, weil René
+  ausdrücklich "bevor es an die echte geht" verlangt hat. Erst nach Renés
+  Freigabe: Produktions-Deploy + Commit/Push nachholen.
+
+## Nachtrag 2026-11-29 (4) — Metallic-Look (Bronze) NUR auf Staging (Claude direkt, Score 4/10, René-Direktive "ganze Seite metallic look" + 2 Rückfragen beantwortet)
+- **[ERLEDIGT]:** René-Zuruf "metallic look im Gesamten" — Rückfrage gestellt
+  (Design-Entscheidungs-Ausnahme): Bronze-Metallic statt Chrom/Silber, nur
+  Flächen/Karten statt auch Buttons/Überschriften (beide empfohlene Optionen
+  gewählt).
+- **[ERLEDIGT]:** Statt einzelner Selektoren wurden die 3 zentralen Tokens
+  `--glass`/`--glass-strong`/`--glass-border` im `:root` umgebaut (3 Gradient-
+  Ebenen: obere Lichtkante, diagonaler Glanzstreifen, Bronze-Navy-Grundton) —
+  JEDE Karte/Fläche der Seite bezieht ihre Farbe darüber (Topic-Cards,
+  Sidebar, Glossar, Toc, Callouts, Checklisten, Footer-Disclaimer u. a.),
+  dadurch ein einziger mechanischer Eingriff statt 20+ Einzelstellen mit
+  Übersehen-Risiko. Sidebar-Gradient (eigener Hintergrund, nicht über
+  `--glass`) bekam dieselbe Lichtkante separat ergänzt.
+- **[ERLEDIGT] Verifikation:** JS-Syntaxcheck weiterhin sauber, HTML-Button-
+  Balance unverändert (bereits vor heutigen Änderungen bestehende 1er-
+  Differenz, nicht neu verursacht), Playwright-Screenshots gegen die echte
+  Staging-URL bestätigen den Effekt auf Callout-Karten UND Sidebar, keine
+  neuen Konsolenfehler.
+- **[KORREKTUR-POTENZIAL, bewusst nicht gelöst]:** weiterhin nur lokal +
+  Staging, kein Commit/Push, keine Produktion — identische Begründung wie
+  Nachtrag (3) oben.
+
+## Nachtrag 2026-11-29 (5) — Echter CSS-Bug gefunden+behoben + Logo-Proportion (Claude direkt, Score 5/10, René-Fund per echtem iPhone-/Mac-Screenshot)
+- **[ERLEDIGT] Logo/Wortmarke-Proportion:** René-Fund (Mac-Screenshot) — Logo+
+  Name wirkten neben den neu bronze-gegloowten Notfall-/Flyer-Buttons
+  unterproportioniert. Logo-SVG 30→40px, Wortmarke 17→21px, gleicher
+  Bronze-Glow (`drop-shadow`) wie die Buttons ergänzt.
+- **[ERLEDIGT] Echter, VORBESTEHENDER CSS-Bug gefunden (per Vergleichsmessung
+  gegen die unveränderte Live-Seite bei identischer iPhone-Breite bestätigt —
+  nicht durch heutige Änderungen verursacht):** Die am 2026-11-15 dokumentierte
+  Korrektur `.settings-wrap{margin-left:0}` unter `@media (max-width:420px)`
+  griff auf KEINER Bildschirmbreite — eine weiter unten im Stylesheet stehende
+  ungebundene `.settings-wrap{margin-left:auto}`-Regel gewann bei gleicher
+  Spezifität per Quellreihenfolge. Daher die auf dem iPhone sichtbare große
+  Lücke vor dem Zahnrad-Symbol (René-Fund). Fix: zusammengesetzter Selektor
+  `.nav-inner .settings-wrap` (höhere Spezifität statt Reihenfolge-Abhängigkeit).
+  Per `getComputedStyle` vorher/nachher verifiziert (56,25px → 0px), Playwright-
+  Screenshot iPhone 13 + Desktop bestätigt sauberes Layout in beiden Fällen.
+- **[KORREKTUR-POTENZIAL, wichtig für Freigabe-Entscheidung]:** Dieser
+  Spezifitäts-Bug besteht unverändert auch auf der ECHTEN Produktionsseite
+  (identisch reproduziert) — ist also kein reiner Staging-Fund, sondern ein
+  Fix, der unabhängig vom Metallic-/Glassy-Sidebar-Experiment sinnvoll auf
+  Produktion übernommen werden sollte, sobald René grünes Licht gibt.
+
+## Nachtrag 2026-11-29 (6) — Lupe neben Zahnrad verschoben (Claude direkt, Score 3/10, René-Direktive)
+- **[ERLEDIGT]:** `.gsearch-wrap` im Markup hinter Notfall/Flyer, direkt vor
+  `.settings-wrap` verschoben (vorher: Logo → Suche → Notfall → Flyer →
+  Zahnrad; jetzt: Logo → Notfall → Flyer → Suche → Zahnrad).
+- **[ERLEDIGT] Nebenbefund selbst gefunden+behoben:** `.gsearch-panel` öffnete
+  bisher über `left:0` nach rechts — an der neuen, weiter rechts liegenden
+  Position hätte das auf breiten Bildschirmen über den Container-Rand
+  hinauslaufen können. Auf `right:0` umgestellt (identisches Muster wie
+  `.settings-panel` direkt daneben). Playwright bestätigt: kein Überlauf
+  mehr (`getBoundingClientRect().right` < `window.innerWidth`).
+- **[ERLEDIGT] Verifikation:** JS-Syntax sauber, Screenshots iPhone 13 +
+  Desktop bestätigen Lupe direkt links vom Zahnrad in beiden Fällen.
+
+## Nachtrag 2026-11-29 (7) — Social-Media-Links in Sammel-Button gebündelt (Claude direkt, Score 4/10, René-Direktive)
+- **[ERLEDIGT]:** Die 5 einzelnen Footer-Buttons (WhatsApp/Facebook/X/
+  Threads/Instagram) zu einem Button "Social Media" gebündelt — Klick öffnet
+  ein Dropdown-Panel mit den 5 Plattformen darüber (Footer sitzt am
+  Seitenende, Panel öffnet deshalb nach oben statt nach unten). Gleiches
+  Muster wie `.gsearch-wrap`/`.settings-wrap` im Header (Toggle-Funktion +
+  Outside-Click/Escape schließt). `shareUrl()`-Aufrufe unverändert erhalten.
+- **[ERLEDIGT] Eigener Fund+Fix während der Verifikation:** `display:flex`
+  in der Basis-Regel von `.social-panel` übersteuerte (Autor- vor User-
+  Agent-Ursprung, unabhängig von Spezifität) das `hidden`-Attribut — Panel
+  war dadurch zunächst immer sichtbar statt nur nach Klick. Fix: explizite
+  `.social-panel[hidden]{display:none}`-Regel. Playwright bestätigt: vorher
+  fälschlich offen im geschlossenen Zustand, danach korrekt erst nach Klick.
+
+## Nachtrag 2026-11-29 (8) — Social-Media-Panel: Auf-/Zuklapp-Animation ergänzt (Claude direkt, René-Fund "hängt nicht ein/aus klappbar")
+- **[ERLEDIGT]:** Umschalt-Logik von Playwright (Touch-Emulation, echter
+  `page.tap()`) in beide Richtungen bestätigt funktionsfähig (auf/zu/erneut
+  auf/außerhalb-tippen-schließt) — kein reproduzierbarer Funktionsbug
+  gefunden. Trotzdem Ursache behoben, die am plausibelsten zum Eindruck
+  "klappt nicht richtig" passt: Panel schaltete bisher hart per
+  `hidden`-Attribut um (kein Feedback, kein Bewegungsreiz bei Fehltipp).
+  Auf Opacity/Transform-Übergang (`.open`-Klasse statt `hidden`) umgestellt
+  — spürbares Auf-/Zuklappen mit Bewegung, `prefers-reduced-motion`
+  respektiert. JS entsprechend von `panel.hidden` auf
+  `panel.classList.toggle('open', show)` umgestellt.
+- **[KORREKTUR-POTENZIAL]:** Falls das Problem auf Renés Gerät trotzdem
+  fortbesteht, wäre ein echter Gerätetest nötig (kein Remote-Zugriff von
+  hier aus) — per Playwright-Touch-Emulation ließ sich kein Fehlverhalten
+  reproduzieren.
+
+## Nachtrag 2026-11-29 (9) — Staging-Experiment auf Produktion übernommen (Claude direkt, René-Freigabe "Jetzt alles auf live Seite umsetzen")
+- **[ERLEDIGT]:** Backup der alten Live-`index.html` auf dem Server angelegt
+  (`/opt/pflege-fakten-backups/index.html.bak-vor-staging-promotion-*`),
+  danach identische Datei wie auf Staging nach `/var/www/pflege-fakten/`
+  deployed (Prüfsumme beider Verzeichnisse stimmt exakt überein).
+- **[ERLEDIGT] Live-Verifikation:** HTTP 200, 0 Konsolenfehler (Playwright
+  gegen die ECHTE Domain, Desktop + iPhone 13), Screenshots bestätigen
+  Glassy Sidebar, Bronze-Glow, Metallic-Look, vergrößertes Logo, Lupe neben
+  Zahnrad, gebündelter Social-Media-Button — alles live identisch zum
+  zuletzt gezeigten Staging-Stand.
+- **[ERLEDIGT]:** Committed + gepusht (Konvention dieses Repos).
+- **Umfasste Nachträge dieser Session, jetzt alle live:** (1) Staging-
+  Umgebung selbst, (2)+(3) Glassy Sidebar + Bronze-Glow, (4) Metallic-Look,
+  (5) Logo/Wortmarke-Proportion + echter CSS-Spezifitäts-Bugfix (Lücke vor
+  Zahnrad, bestand auch vorher schon auf Produktion), (6) Lupe neben
+  Zahnrad, (7)+(8) Social-Media-Button-Bündelung + Auf-/Zuklapp-Animation.
