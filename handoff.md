@@ -1529,3 +1529,56 @@ HTML).
 - Domain ist nur die rohe Server-IP (`212.132.117.130`), keine echte
   Domain/DNS — Barrierefreiheitserklärung müsste bei einer echten Domain
   nachgezogen werden.
+
+## Nachtrag 2026-11-29 — Downloads-Zähler: echter Self-Counting-Bug behoben (Claude direkt, Score 3/10, René-Fund per Dashboard-Screenshot)
+- **[ERLEDIGT]:** René-Verdacht bestätigt — anders als Seitenaufrufe und
+  Share-Klicks (beide über JS/`sendBeacon` mit `rktest=1`-Marker bei
+  aktivem Testmodus) laufen Downloads über reine `<a href download>`-
+  Links ohne jeden JS-Hook. Die feste `BEKANNTE_IPS`-Liste (2 Einträge)
+  ist die EINZIGE Ausschlussmöglichkeit dafür — jeder Testklick von einer
+  dritten IP wurde fälschlich als echter Download gezählt.
+- **[ERLEDIGT] Fix:** `index.html` — im aktiven Testmodus (`PFK_TESTMODUS`,
+  identischer Mechanismus wie bei Share-Klicks) werden alle `a[download]`-
+  Hrefs beim Laden um `?rktest=1`/`&rktest=1` ergänzt. Serverseitig war
+  nichts zu ändern — `istEchterDownload()` in `stats-aggregate.js` prüfte
+  bereits korrekt auf `istTestmodusMarkiert()`, nur der Marker kam nie an.
+  Live verifiziert: nginx serviert PDFs mit Query-String identisch (200,
+  kein Unterschied zum Download selbst), Playwright-Test bestätigt alle
+  11 Download-Links bekommen im Testmodus den Marker, im Normalmodus
+  bleibt keiner markiert, 0 Konsolenfehler.
+- **[KORREKTUR-POTENZIAL]:** Reiner Index.html-Fix — die separat
+  gepflegte Server-Kopie `stats-aggregate.js` unter
+  `/opt/pflege-fakten-stats/` war nicht betroffen (keine Änderung nötig),
+  aber beide Stellen (Repo-Kopie + Server-Kopie) laut CLAUDE.md ohnehin
+  manuell synchron zu halten — hier nicht relevant, da nur `index.html`
+  geändert wurde.
+
+## Nachtrag 2026-11-29 (2) — Staging-Kopie eingerichtet (devops-infra-Muster, Claude direkt, Score 4/10)
+- **[ERLEDIGT]:** René-Wunsch "Kopie zum Rumbasteln, bevor es an die echte
+  Seite geht" — isolierte Staging-Instanz auf demselben vServer, analog
+  dem Übergabebuch-sslip.io-Muster: eigenes Verzeichnis
+  `/var/www/pflege-fakten-staging/` (1:1-Kopie des Live-Standes als
+  Startpunkt), eigener nginx-vhost, eigene Subdomain
+  `pflege-faktencheck-staging.212-132-117-130.sslip.io` (sslip.io löst
+  den Hostnamen automatisch auf die Server-IP auf, keine DNS-Freigabe
+  nötig), eigenes Let's-Encrypt-Zertifikat (`certbot --nginx`, gültig bis
+  2027-02-27). `server_names_hash_bucket_size` in `nginx.conf` auf 128
+  erhöht (Backup `nginx.conf.bak-staging-*` vor der Änderung angelegt) —
+  war nötig, weil der neue Hostname länger ist als der bisherige Default
+  erlaubt. `X-Robots-Tag: noindex, nofollow` ergänzt (kein Suchmaschinen-
+  Index für den Staging-Host). Live-Gegenprobe: Staging liefert HTTP 200
+  mit korrektem Titel, Produktivseite unverändert ebenfalls HTTP 200 —
+  kein Seiteneffekt auf das Original.
+- **[KORREKTUR-POTENZIAL, bewusst nicht gelöst]:** `/api/` auf dem
+  Staging-Host zeigt auf denselben Backend-Prozess (Port 4100) wie die
+  Produktivseite — es gibt keinen zweiten Newsletter-/Crawler-Server.
+  Lesender Zugriff (z. B. `GET /api/public/facts` für das Änderungen-
+  Overlay) ist harmlos. Das Newsletter-Anmeldeformular auf der
+  Staging-Seite schreibt aber in dieselbe, echte Datenbank wie live —
+  dort testen wie bisher nur mit Renés eigener Testadresse, danach wie
+  gewohnt bereinigen.
+- **Workflow ab jetzt:** `index.html`/Assets lokal ändern → per `scp` erst
+  nach `/var/www/pflege-fakten-staging/` deployen, auf der Staging-URL
+  prüfen → nach Renés Freigabe per `scp` zusätzlich nach
+  `/var/www/pflege-fakten/` (Produktion) deployen. Beide Verzeichnisse
+  bleiben danach bewusst unabhängig (kein Sync-Skript).
