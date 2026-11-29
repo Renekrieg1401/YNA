@@ -1755,3 +1755,18 @@ HTML).
   Direkt live deployed (kein Staging, wie beim Dashboard insgesamt schon
   entschieden), Backup der Vorversion angelegt, Playwright-Screenshot
   gegen die echte URL bestätigt die Bündelung, 0 Konsolenfehler.
+
+## Nachtrag 2026-11-29 (12) — Besucher-Dashboard: echter Korrektur-Fund, Bündelung zurückgenommen (Claude direkt, René-Korrektur)
+- **[KORREKTUR]:** Nachtrag (11) (Bündelung von Einzelwert-Städten/Ländern)
+  war die FALSCHE Diagnose — René stellte richtig: das eigentliche Problem
+  ist, dass Balken relativ zum STAERKSTEN Einzelwert der jeweiligen Liste
+  berechnet wurden (`max = liste[0].aufrufe`), nicht relativ zur Summe —
+  bei z.B. max=2 zeigte ein Einzelwert von 1 bereits 50% Breite, obwohl er
+  real nur einen winzigen Anteil ausmacht. Trat in JEDER Balken-Grafik auf
+  (Länder/Bundesland/Stadt/Quelle, da alle `renderBalkenListe()` teilen).
+- **[ERLEDIGT]:** Bündelung vollständig zurückgenommen — alle Einträge
+  wieder einzeln sichtbar. Prozentberechnung auf Anteil an der SUMME aller
+  Einträge der jeweiligen Liste umgestellt (echter "Share of Total" statt
+  Relation zum lokalen Spitzenwert). Live verifiziert: Stadt-Einzelwerte
+  (1 von max. 18 in der Summe) zeigen jetzt ~5-6% statt vorher 50%.
+  Direkt deployed (Backup angelegt), Playwright 0 Konsolenfehler.
