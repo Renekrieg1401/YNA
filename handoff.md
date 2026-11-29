@@ -1720,3 +1720,28 @@ HTML).
   (5) Logo/Wortmarke-Proportion + echter CSS-Spezifitäts-Bugfix (Lücke vor
   Zahnrad, bestand auch vorher schon auf Produktion), (6) Lupe neben
   Zahnrad, (7)+(8) Social-Media-Button-Bündelung + Auf-/Zuklapp-Animation.
+
+## Nachtrag 2026-11-29 (10) — Besucher-Dashboard: Metallic-Look + Bronze-Glow, direkt live (Claude direkt, René-Direktive "ohne Kopie")
+- **[ERLEDIGT]:** Gleiche Behandlung wie auf der öffentlichen Seite —
+  diesmal direkt am echten Dashboard (`dashboard/index.html` +
+  Server-Kopie `/opt/pflege-fakten-stats/public/index.html`), keine
+  Staging-Instanz (René-Direktive, vertretbar: Zugriff ohnehin nur über
+  den geheimen URL-Pfad, nicht öffentlich). Sicherheits-Backup der alten
+  Server-Datei vor dem Überschreiben angelegt
+  (`/opt/pflege-fakten-backups/dashboard-index.html.bak-*`).
+- **[ERLEDIGT] Metallic-Look:** `--line`-Token von Navy- auf Bronze-Ton
+  umgestellt (färbt automatisch jeden Kartenrand), `.kpi`/`section`/
+  `details.card` auf 3-Lagen-Metallic-Hintergrund (Lichtkante + Glanz-
+  streifen + Bronze-Navy-Grundton) umgestellt — identische Technik wie
+  auf der öffentlichen Seite, nur ohne Backdrop-Blur (dieses Dashboard
+  hat keinen durchscheinenden Seitenhintergrund, rein opake Flächen).
+- **[ERLEDIGT] Bronze-Glow:** "Aktualisieren"-Button, Bronze-Kennzahlen
+  (Gesamtaufrufe/Newsletter), Balkendiagramm (Hover) und Regionen-Balken.
+- **[OFFEN, bewusst nicht gebaut]:** Dieses Dashboard hat KEINE Sidebar-
+  Navigation (reine Einspalten-Ansicht mit Kacheln/Sektionen) — die
+  "Glassy Sidebar" aus der öffentlichen Seite lässt sich hier nicht 1:1
+  übertragen, ohne eine neue Navigationsstruktur zu erfinden, die René
+  nicht beauftragt hat. Bewusst nicht eigenmächtig ergänzt.
+- **[ERLEDIGT] Verifikation:** JS-Syntax + HTML-Parse sauber, Playwright
+  gegen die ECHTE Live-URL (geheimer Pfad) — 0 Konsolenfehler, Vollseiten-
+  Screenshot bestätigt den Effekt auf allen Kacheln/Sektionen/Buttons.
