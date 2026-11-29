@@ -1745,3 +1745,13 @@ HTML).
 - **[ERLEDIGT] Verifikation:** JS-Syntax + HTML-Parse sauber, Playwright
   gegen die ECHTE Live-URL (geheimer Pfad) — 0 Konsolenfehler, Vollseiten-
   Screenshot bestätigt den Effekt auf allen Kacheln/Sektionen/Buttons.
+
+## Nachtrag 2026-11-29 (11) — Besucher-Dashboard: Einzelwert-Bündelung statt Balken-Flut (Claude direkt, René-Fund "Verhältnis zur Anzahl Balken viel zu voll")
+- **[ERLEDIGT]:** `renderBalkenListe()` zeigt Einträge mit echtem Mehrfach-
+  Wert (>1) weiterhin einzeln, bündelt aber alle Einträge mit genau 1
+  Aufruf zu einer Sammelzeile "+N weitere mit je 1 Aufruf". Betraf live
+  real die Stadt-Liste (16→4 Zeilen) und die Länder-Liste (7→3 Zeilen);
+  Bundesland/Quelle hatten schon vorher wenige Einträge, unverändert.
+  Direkt live deployed (kein Staging, wie beim Dashboard insgesamt schon
+  entschieden), Backup der Vorversion angelegt, Playwright-Screenshot
+  gegen die echte URL bestätigt die Bündelung, 0 Konsolenfehler.

@@ -252,12 +252,32 @@
     var el = document.getElementById(containerId);
     if (!liste.length) { el.innerHTML = '<p class="hint">Noch keine Aufrufe erfasst.</p>'; return; }
     var max = liste[0].aufrufe || 1;
-    el.innerHTML = liste.map(function(l){
+    // René-Fund 2026-11-29 (echtes Mac-Screenshot, "Verhaeltnis zur Anzahl
+    // Balken viel zu voll"): bei z.B. 16 Staedten, von denen 13 genau 1
+    // Aufruf haben, erzeugt jede davon einen eigenen, fast gleich langen
+    // Balken -- viele Balken fuer kaum Information. Einzelwert-Eintraege
+    // (aufrufe===1) werden ab dem 2. gemeinsamen Vorkommen zu einer Zeile
+    // gebuendelt; Eintraege mit echtem Mehrfach-Wert bleiben einzeln sichtbar.
+    var einzeln = liste.filter(function(l){ return l.aufrufe > 1; });
+    var einzelwerte = liste.filter(function(l){ return l.aufrufe === 1; });
+    var html = einzeln.map(function(l){
       var pct = Math.round((l.aufrufe/max)*100);
       return '<div class="land-row"><div class="land-name">'+nameFn(l)+'</div>'+
         '<div class="land-bar-wrap"><div class="land-bar" style="width:'+pct+'%"></div></div>'+
         '<div class="land-count">'+l.aufrufe+'</div></div>';
     }).join('');
+    if (einzelwerte.length === 1) {
+      var l0 = einzelwerte[0];
+      html += '<div class="land-row"><div class="land-name">'+nameFn(l0)+'</div>'+
+        '<div class="land-bar-wrap"><div class="land-bar" style="width:'+Math.round((1/max)*100)+'%"></div></div>'+
+        '<div class="land-count">1</div></div>';
+    } else if (einzelwerte.length > 1) {
+      html += '<div class="land-row" style="color:var(--muted);font-style:italic">'+
+        '<div class="land-name">+ '+einzelwerte.length+' weitere mit je 1 Aufruf</div>'+
+        '<div class="land-bar-wrap"></div>'+
+        '<div class="land-count">'+einzelwerte.length+'</div></div>';
+    }
+    el.innerHTML = html;
   }
 
   function renderLaender(liste){
