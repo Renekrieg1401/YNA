@@ -1,0 +1,84 @@
+# PNOG-Beobachtungsstatus (für die tägliche Automations-Routine)
+
+> Diese Datei ist die Referenz, gegen die die tägliche PNOG-Routine prüft, ob
+> sich der GESETZGEBERISCHE Stand (nicht: Presseberichte) seit dem letzten
+> Lauf tatsächlich geändert hat. Nur bei einer echten Statusänderung wird ein
+> Draft-PR mit Vorschlägen für `index.html` erzeugt — sonst keine Aktion.
+
+## Letzter verifizierter Stand: 2026-12-04
+
+**Gesetzentwurf:** Entwurf eines Gesetzes zur Neuordnung der Pflegeversicherung
+(Pflegeneuordnungsgesetz, PNOG) — BT-Drucksache 21/8869.
+
+**Verfahrensstand (primärquellen-verifiziert gegen die offizielle Tagesordnung
+des Gesundheitsausschusses, 69. Sitzung):**
+- Kabinettsbeschluss: 30.09.2026 (BR-Drucksache 587/26(neu))
+- 1. Lesung Bundestag: 05.11.2026
+- Bundesrat-Stellungnahme + Gegenäußerung Bundesregierung: BT-Drucksache 21/9361
+- Öffentliche Anhörung Gesundheitsausschuss: 25.11.2026
+- **Fortsetzung UND ABSCHLUSS der Ausschussberatung: 09.12.2026, 11:00 Uhr**
+  (69. Sitzung, Paul-Löbe-Haus Saal E 300 + Zoom)
+- Quelle: `https://www.bundestag.de/resource/blob/1243134/to_069.pdf` (amtliche
+  Tagesordnung, abgerufen 2026-12-04)
+- 2./3. Lesung Bundestag: nicht amtlich bestätigt, von Presse/Verbänden für
+  11.12.2026 berichtet — NICHT als gesichert übernehmen, bis eine amtliche
+  Tagesordnung/Plenarprotokoll das bestätigt.
+- Bundesratsbefassung (2. Durchgang): nicht amtlich bestätigt, von Presse für
+  18.12.2026 berichtet — gleiche Einschränkung.
+- Geplantes Inkrafttreten: 01.01.2027 (Hauptteil), einzelne Teile 01.01.2028/2029.
+
+**Konkurrierende Anträge im selben Ausschuss-Tagesordnungspunkt (zeigen die
+umstrittenen Punkte, aber sind selbst nicht Teil des Regierungsentwurfs):**
+- Die Linke, BT-Drucksache 21/8927: „Verhinderungspflege erhalten und
+  stärken — Vertraute Pflege sichern, Angehörige entlasten"
+- Die Linke, BT-Drucksache 21/8928: „Alltagshilfen sichern statt Leistungen
+  kürzen — Umwandlungsanspruch und Entlastungsbetrag erhalten"
+- (Diese bestätigen: Entlastungsbetrag/Verhinderungspflege/Pflegegrad-1-Kürzungen
+  sind die zentralen Streitpunkte — genau die Themen, die auch auf
+  pflege-faktencheck.de beschrieben werden.)
+
+**Presseberichte (NICHT primärquellen-bestätigt, nur als Beobachtungshinweis,
+nie als Fakt in `index.html` übernehmen ohne amtliche Bestätigung):**
+mehrere Fach-/Verbandsmedien berichteten am 2.-4.12.2026 von einer
+„Koalitionseinigung" vor der Ausschusssitzung: das ursprünglich geplante
+„Sozialraumbudget" solle in der geplanten Form entfallen, die
+Verhinderungspflege als eigenständige Leistung „zurückkehren" (d.h. der im
+Regierungsentwurf vorgesehene Wegfall als eigene Leistungsart würde
+zurückgenommen), das Überbrückungsbudget auf einheitlich 2.285 € (statt
+1.855 €) angehoben. Diese Angaben stammen aus Sekundärquellen (rhw, dco-care
+u.a.), nicht aus einer amtlichen Beschlussempfehlung — zum Stand 2026-12-04
+liegt die Beschlussempfehlung des Ausschusses noch nicht vor (wird laut
+Tagesordnung erst am 09.12.2026 abschließend beraten).
+
+## Aktuell betroffene Stellen in `index.html` (zu prüfen bei jeder Änderung)
+
+Grep-Anker für die Routine: `grep -n "PNOG" index.html`
+- Abschnitt `id="entlastungsbetrag"`: Reformeffekt-Hinweis zum Wegfall des
+  131-€-Entlastungsbetrags bei Pflegegrad 1 ab 2027 (reine Haushaltshilfen).
+- Abschnitt `id="haushaltshilfe-sozialamt"`: zwei PNOG-bezogene Callouts
+  („Reformeffekt PNOG" + „Nächstliegende Anlaufstelle nach 2027: § 66 SGB XII").
+- Rechner-Modus "Nach Alltagsbedarf" (`calcBedarf()`): zitiert denselben
+  PNOG-2027-Effekt in den Ergebniskacheln für Reinigung/Einkauf/Begleitung.
+
+## Protokoll für die Routine
+
+1. Amtliche Quelle prüfen: `https://www.bundestag.de/tagesordnung` bzw. die
+   Tagesordnungen des Gesundheitsausschusses (`bundestag.de/ausschuesse/a14_...`
+   oder Suche nach "Ausschuss für Gesundheit Tagesordnung") auf neue Sitzungen
+   nach BT-Drucksache 21/8869 prüfen. Bei Zweifel: DIP-Vorgang
+   `https://dip.bundestag.de/vorgang/.../340168` (JS-Seite — ggf. über
+   Google-Cache/Suche nach dem Titel neue Linkziele finden, da WebFetch kein
+   JS rendert).
+2. Nur wenn eine NEUE, amtliche Quelle (Beschlussempfehlung, Plenarprotokoll,
+   BGBl-Verkündung) vorliegt, die den Stand dieser Datei veraltet macht:
+   diese Datei aktualisieren UND einen Vorschlag für die betroffenen
+   `index.html`-Stellen erarbeiten.
+3. Niemals Presseberichte/Verbandsseiten als alleinige Quelle für eine
+   Content-Änderung auf `pflege-faktencheck.de` verwenden — nur als Hinweis,
+   wo in den amtlichen Quellen nachzusehen ist.
+4. Änderungsvorschlag immer als Draft-PR (oder lokale Diff-Beschreibung im
+   Lauf-Log) ausgeben — NIE automatisch deployen. René gibt die Freigabe,
+   danach `scp`-Deploy wie gewohnt manuell.
+5. Diese Datei nach jedem Lauf mit „Letzter geprüfter Stand: <Datum>, keine
+   Änderung" bzw. dem neuen Stand aktualisieren, damit der nächste Lauf nicht
+   bei Null anfängt.
