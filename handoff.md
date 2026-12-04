@@ -1,5 +1,39 @@
 # Handoff — Pflege-Faktencheck (ex Pflege-Fakten / YNA Digital), 2026-11-15
 
+## Nachtrag 2026-12-04 (6) — Bedarfsrechner-Feinschliff + tägliche PNOG-Routine
+René-Direktiven im Anschluss an die Bedarfsrechner-Erweiterung:
+- **[ERLEDIGT] "Betreuungsgruppen ist kein Bedarf sondern das Angebot dazu":**
+  alle 10 Checkbox-Labels von Leistungsnamen auf echte Bedarfs-/
+  Situationsbeschreibungen umformuliert (Details: vorheriger Nachtrag).
+- **[ERLEDIGT] "Mach die Gruppierungen zum ein/ausklappen":** natives
+  `<details>/<summary>`-Akkordeon (3 Gruppen), Start offen.
+- **[ERLEDIGT] René-Fund "Eingeklappt sehr unauffällig und übersehbar":**
+  Akkordeon-Funktion war technisch korrekt (per echtem Mobile-Safari-UA auf
+  Staging verifiziert, kein Layout-Bug) — nur die Kopfzeile selbst zu
+  unauffällig (11px grauer Mono-Text). Fix: eigene Fläche mit Rand/Hover/
+  15,5px fetter Schrift + größerem Plus-Symbol. Committed (`ad986b5`).
+- **[ERLEDIGT] René-Auftrag "Prüfe tgl. PNOG-Entscheidungen, passe Seite an":**
+  Sofort-Recherche gegen amtliche Primärquelle (Tagesordnung 69. Sitzung
+  Gesundheitsausschuss, `bundestag.de`) ergab: PNOG ist NICHT final —
+  Ausschuss schließt Beratung erst am 09.12.2026 ab, Bundestag-2./3.-Lesung
+  vermutlich 11.12., Bundesrat vermutlich 18.12. (letztere zwei nur von
+  Presse berichtet, nicht amtlich bestätigt). Pressemeldungen zu einer
+  Koalitionseinigung (Verhinderungspflege "kehrt zurück", Sozialraumbudget
+  entschärft) bewusst NICHT in die Live-Seite übernommen, da noch keine
+  amtliche Beschlussempfehlung vorliegt — Details/Quellen in neuer Datei
+  `pnog-status.md` (Referenzpunkt für die Routine).
+- **[ERLEDIGT] Neue tägliche Cloud-Routine** `pflege-faktencheck-pnog-
+  tagescheck` (`trig_01AqhwFshqFn9HbqGmpBNAHz`, Cron `0 5 * * *` UTC =
+  06:00 Berlin Winterzeit, kein MCP-Connector angehängt): prüft täglich
+  AUSSCHLIESSLICH amtliche Quellen (Bundestag-Tagesordnungen/
+  Beschlussempfehlungen, gesetze-im-internet.de) gegen `pnog-status.md`,
+  öffnet nur bei echter amtlicher Änderung einen PR mit Textvorschlag für
+  `index.html` (DE+EN) — deployt NIE selbst, kein scp-/vServer-Zugriff im
+  Routine-Environment. Verwaltung: https://claude.ai/code/routines/trig_01AqhwFshqFn9HbqGmpBNAHz
+- **[OFFEN]:** Erster echter Lauf erst morgen früh — noch nicht beobachtet,
+  ob der Workflow (PR-Erstellung bei Änderung) tatsächlich wie gedacht
+  funktioniert.
+
 ## Nachtrag 2026-12-04 (4) — Erbringer-Infos + kritischer § 66→§ 70-SGB-XII-Fund + § 66 selbst ergänzt
 René-Direktive: in Fallbeispielen/Rechner klären, WER eine Leistung
 erbringen darf. `legal-compliance`-Agent fand dabei einen eigenständigen,
