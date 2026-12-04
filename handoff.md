@@ -1,6 +1,29 @@
 # Handoff — Pflege-Faktencheck (ex Pflege-Fakten / YNA Digital), 2026-11-15
 
-## Nachtrag 2026-12-04 — Querformat-Fund: Suchpanel überlappte Eyebrow-Pill (behoben, noch nicht deployed)
+## Nachtrag 2026-12-04 (2) — Financial Mapping: neuer "Nach Alltagsbedarf"-Modus im Leistungs-Rechner
+René-Auftrag aus einem gepasteten XML-Block ("FinancialMapping": Entlastungsbetrag/
+Verhinderungspflege/Reinigungskraft/Einkäufe) — nach Rückfrage zur Form (Rechner-
+Erweiterung vs. Tabelle vs. reine Textergänzung) auf "neuer Modus im bestehenden
+Leistungs-Rechner" festgelegt.
+- **[ERLEDIGT]:** Pill-Toggle "Nach Pflegegrad"/"Nach Alltagsbedarf" im Rechner
+  (`id="rechner"`). Neuer Modus: Auswahl eines Alltagsbedarfs (Reinigung/
+  Haushaltsführung, Einkaufen, vorübergehende Ersatzpflege) zeigt sofort die
+  passende Finanzierung — Entlastungsbetrag (131 €, § 45b SGB XI) mit Fallback
+  Haushaltshilfe-Sozialamt (§ 66 SGB XII) für die ersten beiden, Verhinderungspflege
+  (§ 39 SGB XI, 8 Wochen/Jahr) für Ersatzpflege, bewusst als andere Leistungsart
+  dargestellt statt mit Haushaltshilfe vermischt. Nutzt ausschließlich bereits an
+  anderer Stelle primärquellen-geprüfte Zahlen — keine neue Rechtsbehauptung.
+- **[ERLEDIGT] Verifikation:** `node --check`-Äquivalent (Inline-Skripte) sauber,
+  Playwright (Toggle, beide Bedarfswerte, DE/EN via `setLang()`, mobile 390px ohne
+  Überlauf, 0 echte Konsolenfehler). Zusätzlich erster echter Einsatz des neuen
+  `i18n-paritaet`-Agenten: 1 echter Fund (EN-Querverweis im Ergebnistext zitierte
+  den Zielabschnitt nicht wortgleich — "Social welfare office household help"
+  statt "Household help via the welfare office"), sofort behoben.
+- Committed+gepusht (`4fddc5f`).
+- **[OFFEN]:** Noch NICHT per `scp` live deployed — wartet auf Renés Bestätigung
+  (Standing-Feedback: immer erst zeigen, bevor es live geht).
+
+## Nachtrag 2026-12-04 (1) — Querformat-Fund: Suchpanel überlappte Eyebrow-Pill (behoben, LIVE deployed)
 René-Fund per Screenshot ("Das passiert wenn man das Smartphone quer
 nimmt") — Suchpanel überlappte den "Ratgeber · Pflege verstehen"-Pill.
 - **[ERLEDIGT]:** Root-Cause gefunden: Breakpoint für die viewport-
@@ -13,10 +36,10 @@ nimmt") — Suchpanel überlappte den "Ratgeber · Pflege verstehen"-Pill.
 - **[ERLEDIGT] Verifikation:** Playwright auf 667×375, 812×375, 390×844,
   1280×800 — Panel bleibt überall innerhalb der Viewport-Breite, `top`
   wird korrekt gegen die echte Header-Unterkante gemessen. Committed+
-  gepusht (`c74bed2`).
-- **[OFFEN]:** Noch NICHT per `scp` live deployed — wartet auf Renés
-  Bestätigung (Standing-Feedback "immer erst zeigen, bevor es live
-  geht"). Das verbleibende Überlappen des Panels MIT der Eyebrow-Pille
+  gepusht (`c74bed2`, `e10c9fd`). Nach René-Freigabe per `scp` LIVE
+  deployed, auf der echten Domain verifiziert (`grep -c` auf beide
+  Code-Stellen, HTTP 200 mit echtem Browser-User-Agent).
+- Das verbleibende Überlappen des Panels MIT der Eyebrow-Pille
   selbst (Dropdown liegt direkt unter dem Header) ist normales Overlay-
   Verhalten und bleibt bestehen — nur die Rand-Überlauf-/Fehlpositionierung
   im betroffenen Breitenbereich war der eigentliche Fehler.
