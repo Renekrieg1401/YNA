@@ -1,5 +1,39 @@
 # Handoff — Pflege-Faktencheck (ex Pflege-Fakten / YNA Digital), 2026-11-15
 
+## Nachtrag 2026-12-04 (4) — Erbringer-Infos + kritischer § 66→§ 70-SGB-XII-Fund + § 66 selbst ergänzt
+René-Direktive: in Fallbeispielen/Rechner klären, WER eine Leistung
+erbringen darf. `legal-compliance`-Agent fand dabei einen eigenständigen,
+bereits LIVE auf Produktion stehenden Rechtsfehler.
+- **[ERLEDIGT] Kritischer Fund:** Abschnitt `id="haushaltshilfe-sozialamt"`
+  zitierte durchgängig „§ 66 SGB XII" — das ist tatsächlich eine andere
+  Norm (125-€-Pauschale PG1, keine Einkommensprüfung). Die beschriebene,
+  einkommensgeprüfte „Hilfe zur Weiterführung des Haushalts" steht richtig
+  in § 70 SGB XII. Überall korrigiert (9 Stellen), DE+EN.
+- **[ERLEDIGT] Erbringer-Hinweise ergänzt** (primärquellen-verifiziert):
+  Verhinderungspflege (§ 39 Abs. 2/3 SGB XI, voller Jahresbetrag bei
+  Drittem vs. Pflegegeld-2-Monate-Deckel bei naher Angehöriger),
+  Entlastungsbetrag (§ 45a/45b SGB XI, nur anerkannte Angebote),
+  Haushaltshilfe-Sozialamt (§ 70 SGB XII, KEINE Anerkennungspflicht —
+  dabei eine bestehende, inhaltlich falsche Karte mitkorrigiert). Alle
+  drei zusätzlich in die Rechner-Kacheln übernommen.
+- **[ERLEDIGT] Nachtrag auf René-Nachfrage:** echten § 66 SGB XII
+  ("Entlastungsbetrag bei Pflegegrad 1", 125 €) als eigene Leistung
+  ergänzt, inkl. Vorrangregel § 63b SGB XII (§ 45b SGB XI geht vor — § 66
+  wird erst nach dem PNOG-Wegfall 2027 relevant, dann aber der präzisere
+  Nachfolger als das bisher allein zitierte, breitere § 70 SGB XII).
+  Means-Test-Status von § 66 selbst textlich nicht eindeutig — ehrlich als
+  offene Frage markiert, nicht geraten.
+- **[ERLEDIGT] Verifikation:** `node --check`, Playwright DE+EN, 0 neue
+  Konsolenfehler. Unabhängige `i18n-paritaet`-Gegenprüfung (zweiter
+  echter Einsatz dieses Agenten): 7 Sprachpaare, 0 Faktendivergenzen —
+  1 vorbestehender struktureller Fund (Rechtsgrundlagen-Modal komplett
+  ohne EN-Fassung) gemeldet, nicht Teil dieses Auftrags.
+- **[ERLEDIGT]** `~/.claude/agents/memory/legal-compliance.md` neu
+  angelegt (existierte trotz mehrfacher „ergänzt"-Vermerke im
+  Root-Manifest nie wirklich — Agent hat kein Write-Tool).
+- Committed+gepusht (`49400ac`), auf Staging deployed, Produktion noch
+  NICHT aktualisiert (wartet auf Renés Bestätigung).
+
 ## Nachtrag 2026-12-04 (2) — Financial Mapping: neuer "Nach Alltagsbedarf"-Modus im Leistungs-Rechner
 René-Auftrag aus einem gepasteten XML-Block ("FinancialMapping": Entlastungsbetrag/
 Verhinderungspflege/Reinigungskraft/Einkäufe) — nach Rückfrage zur Form (Rechner-
