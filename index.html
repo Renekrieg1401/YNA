@@ -212,8 +212,16 @@
      rechts ueber den Rand hinaus. Ab hier bewusst `position:fixed`
      (Viewport-relativ, nicht mehr button-relativ) mit beidseitigem
      Randabstand -- Breite ergibt sich automatisch aus left+right,
-     unabhaengig davon wo der Button im Header steht. */
-  @media (max-width:640px){
+     unabhaengig davon wo der Button im Header steht.
+     Nachtrag (René-Fund, Querformat-Screenshot): 640px war zu knapp --
+     der Header braucht wegen Menu+Logo+Notfall+Flyer+Suche+Zahnrad real
+     ~760-800px in einer Zeile; schmalere/aeltere Handys (z. B. iPhone SE,
+     667px) bleiben im Querformat darunter und brechen den Header auf 2
+     Zeilen um, ohne dass die alte 640px-Grenze das abfaengt -- das
+     button-relative Panel ueberlappte dann den Eyebrow-Pill darunter.
+     Schwelle daher auf 900px angehoben (deckt alle gaengigen Handy-
+     Breiten in Hoch- UND Querformat sicher ab). */
+  @media (max-width:900px){
     .gsearch-panel{position:fixed;left:16px;right:16px;top:64px;width:auto}
   }
   .gsearch-panel input{width:100%;box-sizing:border-box;font-family:var(--font-body);font-size:15px;
@@ -3548,11 +3556,29 @@
       // stattdessen die tatsaechliche Header-Unterkante zur Laufzeit
       // messen, NUR wenn die Fixed-Variante aktiv ist (Desktop behaelt
       // sein eigenes button-relatives `top` aus dem Stylesheet).
-      var isFixedMode = window.matchMedia('(max-width:640px)').matches;
+      // Nachtrag (Querformat-Fund): Schwelle auf 900px angehoben (s. CSS-
+      // Kommentar oben) UND zusaetzlich per echter Header-Hoehe
+      // abgesichert -- falls der Header aus anderem Grund (z. B. kuenftig
+      // ergaenzter Header-Button) auch oberhalb 900px auf 2 Zeilen
+      // umbricht, greift die Fixed-Variante trotzdem, statt sich blind
+      // auf eine einzelne Pixelzahl zu verlassen.
+      var header = document.querySelector('header.nav');
+      // Einzeiliger Header ist real ~69px hoch (gemessen) -- Schwelle
+      // bewusst deutlich darueber (100px), damit ein normaler
+      // Einzeiler nie faelschlich als "umgebrochen" zaehlt.
+      var headerWrapped = header && header.getBoundingClientRect().height > 100;
+      var isFixedMode = window.matchMedia('(max-width:900px)').matches || headerWrapped;
       if (isFixedMode) {
-        var header = document.querySelector('header.nav');
+        panel.style.position = 'fixed';
+        panel.style.left = '16px';
+        panel.style.right = '16px';
+        panel.style.width = 'auto';
         panel.style.top = header ? (header.getBoundingClientRect().bottom + 8) + 'px' : '';
       } else {
+        panel.style.position = '';
+        panel.style.left = '';
+        panel.style.right = '';
+        panel.style.width = '';
         panel.style.top = '';
       }
       var input = document.getElementById('gsearch-input');
