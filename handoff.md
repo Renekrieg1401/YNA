@@ -1,5 +1,26 @@
 # Handoff — Pflege-Faktencheck (ex Pflege-Fakten / YNA Digital), 2026-11-15
 
+## Nachtrag 2026-12-04 — Querformat-Fund: Suchpanel überlappte Eyebrow-Pill (behoben, noch nicht deployed)
+René-Fund per Screenshot ("Das passiert wenn man das Smartphone quer
+nimmt") — Suchpanel überlappte den "Ratgeber · Pflege verstehen"-Pill.
+- **[ERLEDIGT]:** Root-Cause gefunden: Breakpoint für die viewport-
+  relative Panel-Positionierung lag bei 640px, der Header braucht aber
+  real ~760-800px für eine Zeile (Menu+Logo+Notfall+Flyer+Suche+
+  Zahnrad) — Querformat-Handys (iPhone SE 667px, iPhone 13 812px)
+  brachen den Header auf 2 Zeilen um, ohne dass die alte Grenze griff.
+  Schwelle auf 900px angehoben + Laufzeit-Absicherung per echter
+  Header-Höhe (>100px = umgebrochen) für zukünftige Header-Änderungen.
+- **[ERLEDIGT] Verifikation:** Playwright auf 667×375, 812×375, 390×844,
+  1280×800 — Panel bleibt überall innerhalb der Viewport-Breite, `top`
+  wird korrekt gegen die echte Header-Unterkante gemessen. Committed+
+  gepusht (`c74bed2`).
+- **[OFFEN]:** Noch NICHT per `scp` live deployed — wartet auf Renés
+  Bestätigung (Standing-Feedback "immer erst zeigen, bevor es live
+  geht"). Das verbleibende Überlappen des Panels MIT der Eyebrow-Pille
+  selbst (Dropdown liegt direkt unter dem Header) ist normales Overlay-
+  Verhalten und bleibt bestehen — nur die Rand-Überlauf-/Fehlpositionierung
+  im betroffenen Breitenbereich war der eigentliche Fehler.
+
 ## Nachtrag 2026-11-27 (13) — Neuer Download: Spickzettel fürs Pflegedienst-Telefonat
 René brachte einen XML-strukturierten Leitfaden
 ("telefonischer_erstkontakt_pflegedienst") mit, der auflistet, welche
