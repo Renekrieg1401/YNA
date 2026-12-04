@@ -5,6 +5,19 @@
 > Lauf tatsächlich geändert hat. Nur bei einer echten Statusänderung wird ein
 > Draft-PR mit Vorschlägen für `index.html` erzeugt — sonst keine Aktion.
 
+> **René-Direktive (2026-12-04, Nachtrag):** „Ändere nur die Zukunfts-
+> Informationen — zunächst erst wenn die Gesetze verabschiedet wurden auf
+> der Seite endgültig ändern." Konkret: Ein PR mit einer `index.html`-
+> Textänderung wird ERST geöffnet, wenn das PNOG **vollständig verabschiedet**
+> ist — Bundestag-Beschluss UND Bundesrat-Zustimmung (bzw. kein Einspruch/
+> abgeschlossenes Vermittlungsverfahren), nicht bereits bei einer
+> Ausschuss-Beschlussempfehlung oder einer einzelnen Bundestagslesung allein.
+> Bis dahin bleiben die bestehenden „Reformeffekt PNOG (ab 2027)"-Hinweise
+> auf der Seite bewusst als **Vorschau/Planungsstand** stehen (schon heute so
+> formuliert, nicht als geltendes Recht) — sie werden nicht vorab an jede
+> einzelne Verhandlungsrunde angepasst, sondern erst einmal final auf den
+> tatsächlich beschlossenen Gesetzestext umgestellt.
+
 ## Letzter verifizierter Stand: 2026-12-04
 
 **Gesetzentwurf:** Entwurf eines Gesetzes zur Neuordnung der Pflegeversicherung
@@ -69,16 +82,25 @@ Grep-Anker für die Routine: `grep -n "PNOG" index.html`
    `https://dip.bundestag.de/vorgang/.../340168` (JS-Seite — ggf. über
    Google-Cache/Suche nach dem Titel neue Linkziele finden, da WebFetch kein
    JS rendert).
-2. Nur wenn eine NEUE, amtliche Quelle (Beschlussempfehlung, Plenarprotokoll,
-   BGBl-Verkündung) vorliegt, die den Stand dieser Datei veraltet macht:
-   diese Datei aktualisieren UND einen Vorschlag für die betroffenen
-   `index.html`-Stellen erarbeiten.
-3. Niemals Presseberichte/Verbandsseiten als alleinige Quelle für eine
+2. Diese Datei IMMER aktualisieren, sobald sich der Verfahrensstand
+   nachweislich ändert (neue Sitzung, Beschlussempfehlung, Lesung) — das
+   ist reine Beobachtung, noch keine Content-Änderung.
+3. Einen `index.html`-Textvorschlag + PR aber ERST erarbeiten, wenn das
+   PNOG **vollständig verabschiedet** ist — Bundestag-Beschluss UND
+   Bundesrat-Zustimmung (bzw. Ablauf der Einspruchsfrist/abgeschlossenes
+   Vermittlungsverfahren), idealerweise bestätigt durch die Verkündung im
+   Bundesgesetzblatt. Eine Ausschuss-Beschlussempfehlung oder eine
+   einzelne Bundestagslesung allein reicht NICHT, auch wenn sie schon
+   konkrete neue Zahlen/Regelungen zeigt — René-Direktive 2026-12-04:
+   „zunächst erst wenn die Gesetze verabschiedet wurden auf der Seite
+   endgültig ändern". Bis dahin bleiben die Reformeffekt-Hinweise auf der
+   Seite unverändert als Vorschau/Planungsstand stehen.
+4. Niemals Presseberichte/Verbandsseiten als alleinige Quelle für eine
    Content-Änderung auf `pflege-faktencheck.de` verwenden — nur als Hinweis,
    wo in den amtlichen Quellen nachzusehen ist.
-4. Änderungsvorschlag immer als Draft-PR (oder lokale Diff-Beschreibung im
-   Lauf-Log) ausgeben — NIE automatisch deployen. René gibt die Freigabe,
-   danach `scp`-Deploy wie gewohnt manuell.
-5. Diese Datei nach jedem Lauf mit „Letzter geprüfter Stand: <Datum>, keine
+5. Änderungsvorschlag (erst nach vollständiger Verabschiedung, s. Punkt 3)
+   immer als Draft-PR ausgeben — NIE automatisch deployen. René gibt die
+   Freigabe, danach `scp`-Deploy wie gewohnt manuell.
+6. Diese Datei nach jedem Lauf mit „Letzter geprüfter Stand: <Datum>, keine
    Änderung" bzw. dem neuen Stand aktualisieren, damit der nächste Lauf nicht
    bei Null anfängt.
