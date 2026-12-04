@@ -337,17 +337,24 @@
   /* Ein-/ausklappbare Bedarfs-Gruppen (René-Auftrag 2026-12-05) -- nutzt
      das bestehende native <details>/<summary>-Muster (s. FAQ-Akkordeon),
      daher kein neues JS fuer den Toggle noetig. Schwere Glas-Karten-Optik
-     des generischen details/summary hier bewusst neutralisiert, damit die
-     eigentlichen .rk-check-Kacheln darunter die visuelle Ebene bleiben
-     (keine Karte-in-Karte). Start-Zustand: offen (open-Attribut im HTML),
-     damit alle Bedarfe wie bisher sofort sichtbar sind.*/
-  .rk-check-details{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;
-    border:0;box-shadow:none;border-radius:0;margin-top:18px}
+     des generischen details/summary hier neutralisiert (keine Karte-in-
+     Karte um die .rk-check-Kacheln darunter), ABER der Kopf selbst bewusst
+     deutlich sichtbar gehalten -- René-Fund 2026-12-05 (echter Screenshot):
+     die erste Fassung (11px grauer Mono-Text wie ein reines Gruppen-Label)
+     wirkte "sehr unauffaellig und uebersehbar", nicht erkennbar als
+     anklickbarer Bereich. Jetzt eigene Flaeche mit Rand/Hover/groesserem
+     Plus-Indikator, klar vom reinen .side-group-label-Stil (nicht
+     interaktiv) unterschieden. Start-Zustand: offen (open-Attribut im
+     HTML), damit alle Bedarfe wie bisher sofort sichtbar sind.*/
+  .rk-check-details{margin-top:14px}
   .rk-check-details:first-of-type{margin-top:0}
-  details.rk-check-details > summary{font-family:var(--font-mono);font-size:11px;
-    letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);
-    padding:0;min-height:36px}
-  details.rk-check-details > summary::after{font-size:14px;color:var(--text-muted)}
+  details.rk-check-details > summary{font-family:var(--font-display);font-weight:700;
+    font-size:15.5px;color:var(--ink);background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:13px 18px;min-height:44px;transition:background .2s ease}
+  details.rk-check-details > summary:hover{background:#B8733324}
+  details.rk-check-details[open] > summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+  details.rk-check-details > summary::after{font-size:19px;color:var(--primary)}
   .rk-check-details .rk-checks{margin-top:10px}
 
   .nl-section{max-width:880px;margin:0 auto 40px;padding:28px 24px;background:var(--glass);
