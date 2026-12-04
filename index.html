@@ -322,6 +322,19 @@
   #rk-result{margin-top:22px}
   @media (max-width:560px){.rk-form{grid-template-columns:1fr}}
 
+  /* Mehrfachauswahl-Checkboxen fuer den Alltagsbedarf-Rechner (René-Fund
+     2026-12-04: Nutzer haben meist mehrere Bedarfe gleichzeitig, kein
+     Einzelauswahl-Select). Gleiche Kartenoptik/Checkbox-Groesse wie
+     .check-item im Antrags-Fahrplan. */
+  .rk-checks{display:grid;gap:10px}
+  label.rk-check{display:flex;gap:14px;align-items:flex-start;background:var(--glass);
+    backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);
+    border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:14px 16px;
+    box-shadow:var(--shadow);cursor:pointer;min-height:44px;
+    font-family:var(--font-body);font-size:15.5px;text-transform:none;letter-spacing:normal;color:var(--ink)}
+  .rk-check input[type="checkbox"]{width:22px;height:22px;flex-shrink:0;margin-top:1px;
+    accent-color:var(--teal-700);cursor:pointer}
+
   .nl-section{max-width:880px;margin:0 auto 40px;padding:28px 24px;background:var(--glass);
     backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
     border:1px solid var(--glass-border);border-radius:var(--radius-md)}
@@ -3220,12 +3233,12 @@
     <div id="rk-mode-bedarf" hidden>
       <div class="rk-form" style="grid-template-columns:1fr">
         <div class="rk-field">
-          <label for="rk-bedarf"><span data-i18n="de">Wofür brauchen Sie Unterstützung?</span><span data-i18n="en" hidden>What do you need support with?</span></label>
-          <select id="rk-bedarf" onchange="calcBedarf()">
-            <option value="reinigung" data-de="Reinigung / Haushaltsführung" data-en="Cleaning / running the household">Reinigung / Haushaltsführung</option>
-            <option value="einkauf" data-de="Einkaufen" data-en="Grocery shopping">Einkaufen</option>
-            <option value="ersatzpflege" data-de="Vorübergehende Ersatzpflege (Urlaub/Krankheit der Pflegeperson)" data-en="Temporary substitute care (caregiver's holiday/illness)">Vorübergehende Ersatzpflege (Urlaub/Krankheit der Pflegeperson)</option>
-          </select>
+          <label id="rk-bedarf-label"><span data-i18n="de">Wofür brauchen Sie Unterstützung? (Mehrfachauswahl möglich — die meisten haben mehr als einen Bedarf gleichzeitig)</span><span data-i18n="en" hidden>What do you need support with? (select as many as apply — most people have more than one need at once)</span></label>
+          <div class="rk-checks" role="group" aria-labelledby="rk-bedarf-label">
+            <label class="rk-check"><input type="checkbox" value="reinigung" onchange="calcBedarf()"><span data-i18n="de">Reinigung / Haushaltsführung</span><span data-i18n="en" hidden>Cleaning / running the household</span></label>
+            <label class="rk-check"><input type="checkbox" value="einkauf" onchange="calcBedarf()"><span data-i18n="de">Einkaufen</span><span data-i18n="en" hidden>Grocery shopping</span></label>
+            <label class="rk-check"><input type="checkbox" value="ersatzpflege" onchange="calcBedarf()"><span data-i18n="de">Vorübergehende Ersatzpflege (Urlaub/Krankheit der Pflegeperson)</span><span data-i18n="en" hidden>Temporary substitute care (caregiver's holiday/illness)</span></label>
+          </div>
         </div>
       </div>
       <div id="rk-bedarf-result"></div>
@@ -3698,7 +3711,7 @@
       search.placeholder = lang === 'en' ? 'Search for a topic, e.g. emergency call, protected assets, GdB …' : 'Thema suchen, z. B. Hausnotruf, Schonvermögen, GdB …';
       search.setAttribute('aria-label', lang === 'en' ? 'Search topics' : 'Themen durchsuchen');
     }
-    document.querySelectorAll('#rk-grad option, #rk-form option, #rk-bedarf option').forEach(function(opt){
+    document.querySelectorAll('#rk-grad option, #rk-form option').forEach(function(opt){
       var text = lang === 'en' ? opt.getAttribute('data-en') : opt.getAttribute('data-de');
       if (text) opt.textContent = text;
     });
@@ -3844,21 +3857,35 @@
   }
 
   function calcBedarf(){
-    var bedarf = document.getElementById('rk-bedarf').value;
+    // René-Fund 2026-12-04: Nutzer haben meist mehrere Bedarfe gleichzeitig --
+    // Mehrfachauswahl (Checkboxen) statt Einzelauswahl. Reinigung+Einkauf
+    // zusammen ergeben trotzdem nur EINEN Entlastungsbetrag/Haushaltshilfe-
+    // Block (dieselbe Finanzierung, keine Dopplung), Ersatzpflege ist ein
+    // eigener, unabhaengiger Block.
+    var checks = document.querySelectorAll('#rk-mode-bedarf input[type="checkbox"]:checked');
+    var gewaehlt = Array.prototype.map.call(checks, function(c){ return c.value; });
     var out = document.getElementById('rk-bedarf-result');
     if (!out) return;
     var lang = document.documentElement.lang === 'en' ? 'en' : 'de';
+    if (gewaehlt.length === 0){
+      out.innerHTML = '<p class="muted">' + (lang === 'en'
+        ? 'Select at least one need above to see the matching funding.'
+        : 'Wählen Sie oben mindestens einen Bedarf aus, um die passende Finanzierung zu sehen.') + '</p>';
+      return;
+    }
     var html = '';
-    if (bedarf === 'reinigung' || bedarf === 'einkauf'){
-      html = lang === 'en'
+    if (gewaehlt.indexOf('reinigung') !== -1 || gewaehlt.indexOf('einkauf') !== -1){
+      html += lang === 'en'
         ? '<button type="button" class="stat-card stat-card-link" onclick="jump(\'entlastungsbetrag\')"><div class="stat">€131</div><div class="stat-label">Relief allowance per month, all care levels (§ 45b SGB XI) — covers recognised support services for cleaning, shopping, and everyday help (see "Relief allowance").</div></button>' +
           '<button type="button" class="callout callout-link" style="margin-top:14px" onclick="jump(\'haushaltshilfe-sozialamt\')">If this isn\'t enough, or doesn\'t apply (e.g. for care level 1 from 2027 under the PNOG reform): the social welfare office\'s household-help benefit can step in (§ 66 SGB XII) — income- and means-tested, but with no fixed cap on the actual, necessary costs (see "Household help via the welfare office").</button>'
         : '<button type="button" class="stat-card stat-card-link" onclick="jump(\'entlastungsbetrag\')"><div class="stat">131 €</div><div class="stat-label">Entlastungsbetrag pro Monat, alle Pflegegrade (§ 45b SGB XI) — abrechenbar über anerkannte Angebote für Reinigung, Einkauf und Alltagshilfe (siehe „Entlastungsbetrag").</div></button>' +
           '<button type="button" class="callout callout-link" style="margin-top:14px" onclick="jump(\'haushaltshilfe-sozialamt\')">Reicht das nicht aus oder entfällt der Entlastungsbetrag (z. B. ab 2027 bei Pflegegrad 1 durch die PNOG-Reform): die Haushaltshilfe des Sozialamts kann einspringen (§ 66 SGB XII) — einkommens- und vermögensgeprüft, aber ohne starren Höchstbetrag für die tatsächlichen, notwendigen Kosten (siehe „Haushaltshilfe über das Sozialamt").</button>';
-    } else if (bedarf === 'ersatzpflege'){
-      html = lang === 'en'
-        ? '<button type="button" class="stat-card stat-card-link" onclick="jump(\'ersatzpflege\')"><div class="stat">8 weeks/year</div><div class="stat-label">Respite care (§ 39 SGB XI) — a care service or other person steps in when your regular family carer is away (holiday, illness). This is a different benefit from the relief allowance: it covers the actual caregiving, not household help.</div></button>'
-        : '<button type="button" class="stat-card stat-card-link" onclick="jump(\'ersatzpflege\')"><div class="stat">8 Wochen/Jahr</div><div class="stat-label">Verhinderungspflege (§ 39 SGB XI) — ein Pflegedienst oder eine andere Person übernimmt, wenn die gewohnte pflegende Angehörige/der Angehörige verhindert ist (Urlaub, Krankheit). Eine andere Leistungsart als der Entlastungsbetrag: sie deckt den eigentlichen Pflegeaufwand, nicht die Haushaltsführung.</div></button>';
+    }
+    if (gewaehlt.indexOf('ersatzpflege') !== -1){
+      var mt = html ? ' style="margin-top:14px"' : '';
+      html += lang === 'en'
+        ? '<button type="button" class="stat-card stat-card-link"' + mt + ' onclick="jump(\'ersatzpflege\')"><div class="stat">8 weeks/year</div><div class="stat-label">Respite care (§ 39 SGB XI) — a care service or other person steps in when your regular family carer is away (holiday, illness). This is a different benefit from the relief allowance: it covers the actual caregiving, not household help.</div></button>'
+        : '<button type="button" class="stat-card stat-card-link"' + mt + ' onclick="jump(\'ersatzpflege\')"><div class="stat">8 Wochen/Jahr</div><div class="stat-label">Verhinderungspflege (§ 39 SGB XI) — ein Pflegedienst oder eine andere Person übernimmt, wenn die gewohnte pflegende Angehörige/der Angehörige verhindert ist (Urlaub, Krankheit). Eine andere Leistungsart als der Entlastungsbetrag: sie deckt den eigentlichen Pflegeaufwand, nicht die Haushaltsführung.</div></button>';
     }
     out.innerHTML = html;
   }
