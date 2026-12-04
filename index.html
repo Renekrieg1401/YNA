@@ -604,6 +604,17 @@
     padding:30px 28px;box-shadow:0 1px 1px rgba(0,0,0,.04), 0 30px 56px -26px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.6);
     margin-top:24px}
 
+  /* Klickbare Variante fuer stat-card/callout als Ergebnis-Kachel (René-Fund
+     2026-12-04, Alltagsbedarf-Rechner): identischer Button-Reset wie .topic-card,
+     restliche Optik bleibt ueber die Basisklasse erhalten -- bestehende,
+     nicht-klickbare stat-card/callout-Stellen (z. B. Eigenanteil-Rechner nach
+     Pflegegrad) bleiben unberuehrt, da sie diese Zusatzklasse nicht tragen. */
+  .stat-card-link, .callout-link{display:block;text-align:left;text-decoration:none;cursor:pointer;
+    -webkit-appearance:none;appearance:none;font-family:inherit;width:100%;color:inherit;
+    transition:transform .45s var(--ease), box-shadow .45s var(--ease)}
+  .stat-card-link:hover, .callout-link:hover{transform:translateY(-4px)}
+  .stat-card-link:focus-visible, .callout-link:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
   .motivate{margin-top:20px;padding:16px 20px 16px 54px;border-radius:var(--radius-sm);background:rgba(150,104,58,.1);
     border:1px solid rgba(150,104,58,.28);font-size:15px;display:flex;gap:12px;align-items:flex-start;line-height:1.55;
     position:relative}
@@ -3840,14 +3851,14 @@
     var html = '';
     if (bedarf === 'reinigung' || bedarf === 'einkauf'){
       html = lang === 'en'
-        ? '<div class="stat-card"><div class="stat">€131</div><div class="stat-label">Relief allowance per month, all care levels (§ 45b SGB XI) — covers recognised support services for cleaning, shopping, and everyday help (see "Relief allowance").</div></div>' +
-          '<div class="callout" style="margin-top:14px">If this isn\'t enough, or doesn\'t apply (e.g. for care level 1 from 2027 under the PNOG reform): the social welfare office\'s household-help benefit can step in (§ 66 SGB XII) — income- and means-tested, but with no fixed cap on the actual, necessary costs (see "Household help via the welfare office").</div>'
-        : '<div class="stat-card"><div class="stat">131 €</div><div class="stat-label">Entlastungsbetrag pro Monat, alle Pflegegrade (§ 45b SGB XI) — abrechenbar über anerkannte Angebote für Reinigung, Einkauf und Alltagshilfe (siehe „Entlastungsbetrag").</div></div>' +
-          '<div class="callout" style="margin-top:14px">Reicht das nicht aus oder entfällt der Entlastungsbetrag (z. B. ab 2027 bei Pflegegrad 1 durch die PNOG-Reform): die Haushaltshilfe des Sozialamts kann einspringen (§ 66 SGB XII) — einkommens- und vermögensgeprüft, aber ohne starren Höchstbetrag für die tatsächlichen, notwendigen Kosten (siehe „Haushaltshilfe über das Sozialamt").</div>';
+        ? '<button type="button" class="stat-card stat-card-link" onclick="jump(\'entlastungsbetrag\')"><div class="stat">€131</div><div class="stat-label">Relief allowance per month, all care levels (§ 45b SGB XI) — covers recognised support services for cleaning, shopping, and everyday help (see "Relief allowance").</div></button>' +
+          '<button type="button" class="callout callout-link" style="margin-top:14px" onclick="jump(\'haushaltshilfe-sozialamt\')">If this isn\'t enough, or doesn\'t apply (e.g. for care level 1 from 2027 under the PNOG reform): the social welfare office\'s household-help benefit can step in (§ 66 SGB XII) — income- and means-tested, but with no fixed cap on the actual, necessary costs (see "Household help via the welfare office").</button>'
+        : '<button type="button" class="stat-card stat-card-link" onclick="jump(\'entlastungsbetrag\')"><div class="stat">131 €</div><div class="stat-label">Entlastungsbetrag pro Monat, alle Pflegegrade (§ 45b SGB XI) — abrechenbar über anerkannte Angebote für Reinigung, Einkauf und Alltagshilfe (siehe „Entlastungsbetrag").</div></button>' +
+          '<button type="button" class="callout callout-link" style="margin-top:14px" onclick="jump(\'haushaltshilfe-sozialamt\')">Reicht das nicht aus oder entfällt der Entlastungsbetrag (z. B. ab 2027 bei Pflegegrad 1 durch die PNOG-Reform): die Haushaltshilfe des Sozialamts kann einspringen (§ 66 SGB XII) — einkommens- und vermögensgeprüft, aber ohne starren Höchstbetrag für die tatsächlichen, notwendigen Kosten (siehe „Haushaltshilfe über das Sozialamt").</button>';
     } else if (bedarf === 'ersatzpflege'){
       html = lang === 'en'
-        ? '<div class="stat-card"><div class="stat">8 weeks/year</div><div class="stat-label">Respite care (§ 39 SGB XI) — a care service or other person steps in when your regular family carer is away (holiday, illness). This is a different benefit from the relief allowance: it covers the actual caregiving, not household help.</div></div>'
-        : '<div class="stat-card"><div class="stat">8 Wochen/Jahr</div><div class="stat-label">Verhinderungspflege (§ 39 SGB XI) — ein Pflegedienst oder eine andere Person übernimmt, wenn die gewohnte pflegende Angehörige/der Angehörige verhindert ist (Urlaub, Krankheit). Eine andere Leistungsart als der Entlastungsbetrag: sie deckt den eigentlichen Pflegeaufwand, nicht die Haushaltsführung.</div></div>';
+        ? '<button type="button" class="stat-card stat-card-link" onclick="jump(\'ersatzpflege\')"><div class="stat">8 weeks/year</div><div class="stat-label">Respite care (§ 39 SGB XI) — a care service or other person steps in when your regular family carer is away (holiday, illness). This is a different benefit from the relief allowance: it covers the actual caregiving, not household help.</div></button>'
+        : '<button type="button" class="stat-card stat-card-link" onclick="jump(\'ersatzpflege\')"><div class="stat">8 Wochen/Jahr</div><div class="stat-label">Verhinderungspflege (§ 39 SGB XI) — ein Pflegedienst oder eine andere Person übernimmt, wenn die gewohnte pflegende Angehörige/der Angehörige verhindert ist (Urlaub, Krankheit). Eine andere Leistungsart als der Entlastungsbetrag: sie deckt den eigentlichen Pflegeaufwand, nicht die Haushaltsführung.</div></button>';
     }
     out.innerHTML = html;
   }
