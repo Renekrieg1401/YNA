@@ -334,6 +334,21 @@
     font-family:var(--font-body);font-size:15.5px;text-transform:none;letter-spacing:normal;color:var(--ink)}
   .rk-check input[type="checkbox"]{width:22px;height:22px;flex-shrink:0;margin-top:1px;
     accent-color:var(--teal-700);cursor:pointer}
+  /* Ein-/ausklappbare Bedarfs-Gruppen (René-Auftrag 2026-12-05) -- nutzt
+     das bestehende native <details>/<summary>-Muster (s. FAQ-Akkordeon),
+     daher kein neues JS fuer den Toggle noetig. Schwere Glas-Karten-Optik
+     des generischen details/summary hier bewusst neutralisiert, damit die
+     eigentlichen .rk-check-Kacheln darunter die visuelle Ebene bleiben
+     (keine Karte-in-Karte). Start-Zustand: offen (open-Attribut im HTML),
+     damit alle Bedarfe wie bisher sofort sichtbar sind.*/
+  .rk-check-details{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+    border:0;box-shadow:none;border-radius:0;margin-top:18px}
+  .rk-check-details:first-of-type{margin-top:0}
+  details.rk-check-details > summary{font-family:var(--font-mono);font-size:11px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);
+    padding:0;min-height:36px}
+  details.rk-check-details > summary::after{font-size:14px;color:var(--text-muted)}
+  .rk-check-details .rk-checks{margin-top:10px}
 
   .nl-section{max-width:880px;margin:0 auto 40px;padding:28px 24px;background:var(--glass);
     backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
@@ -3242,15 +3257,37 @@
       <div class="rk-form" style="grid-template-columns:1fr">
         <div class="rk-field">
           <label id="rk-bedarf-label"><span data-i18n="de">Wofür brauchen Sie Unterstützung? (Mehrfachauswahl möglich — die meisten haben mehr als einen Bedarf gleichzeitig)</span><span data-i18n="en" hidden>What do you need support with? (select as many as apply — most people have more than one need at once)</span></label>
-          <div class="rk-checks" role="group" aria-labelledby="rk-bedarf-label">
-            <label class="rk-check"><input type="checkbox" value="reinigung" onchange="calcBedarf()"><span data-i18n="de">Reinigung / Haushaltsführung</span><span data-i18n="en" hidden>Cleaning / running the household</span></label>
-            <label class="rk-check"><input type="checkbox" value="einkauf" onchange="calcBedarf()"><span data-i18n="de">Einkaufen</span><span data-i18n="en" hidden>Grocery shopping</span></label>
-            <label class="rk-check"><input type="checkbox" value="ersatzpflege" onchange="calcBedarf()"><span data-i18n="de">Vorübergehende Ersatzpflege (Urlaub/Krankheit der Pflegeperson)</span><span data-i18n="en" hidden>Temporary substitute care (caregiver's holiday/illness)</span></label>
+          <div role="group" aria-labelledby="rk-bedarf-label">
+            <details class="rk-check-details" open>
+              <summary><span data-i18n="de">Im Alltag zu Hause</span><span data-i18n="en" hidden>Around the house</span></summary>
+              <div class="rk-checks">
+                <label class="rk-check"><input type="checkbox" value="reinigung" onchange="calcBedarf()"><span data-i18n="de">Reinigung oder Haushaltsführung fällt schwer</span><span data-i18n="en" hidden>Cleaning or running the household is difficult</span></label>
+                <label class="rk-check"><input type="checkbox" value="einkauf" onchange="calcBedarf()"><span data-i18n="de">Einkaufen fällt schwer</span><span data-i18n="en" hidden>Grocery shopping is difficult</span></label>
+                <label class="rk-check"><input type="checkbox" value="begleitung" onchange="calcBedarf()"><span data-i18n="de">Jemand soll mich zu Terminen begleiten oder einfach da sein</span><span data-i18n="en" hidden>Someone to accompany me to appointments or just be there</span></label>
+              </div>
+            </details>
+            <details class="rk-check-details" open>
+              <summary><span data-i18n="de">Hilfsmittel &amp; Sicherheit</span><span data-i18n="en" hidden>Aids &amp; safety</span></summary>
+              <div class="rk-checks">
+                <label class="rk-check"><input type="checkbox" value="verbrauchsmittel" onchange="calcBedarf()"><span data-i18n="de">Mir gehen Verbrauchsmaterialien ständig aus (z. B. Handschuhe, Bettschutz)</span><span data-i18n="en" hidden>I keep running out of consumables (e.g. gloves, bed protection)</span></label>
+                <label class="rk-check"><input type="checkbox" value="technische-hilfsmittel" onchange="calcBedarf()"><span data-i18n="de">Aufstehen, Gehen oder der Transfer fällt schwer</span><span data-i18n="en" hidden>Getting up, walking or transferring is difficult</span></label>
+                <label class="rk-check"><input type="checkbox" value="hausnotruf" onchange="calcBedarf()"><span data-i18n="de">Im Notfall soll schnell Hilfe kommen, auch wenn ich allein bin</span><span data-i18n="en" hidden>I want quick help in an emergency, even when alone</span></label>
+                <label class="rk-check"><input type="checkbox" value="wohnraumanpassung" onchange="calcBedarf()"><span data-i18n="de">Treppen oder das Bad sind nicht mehr sicher nutzbar</span><span data-i18n="en" hidden>Stairs or the bathroom are no longer safe to use</span></label>
+              </div>
+            </details>
+            <details class="rk-check-details" open>
+              <summary><span data-i18n="de">Entlastung &amp; Betreuung</span><span data-i18n="en" hidden>Respite &amp; supervision</span></summary>
+              <div class="rk-checks">
+                <label class="rk-check"><input type="checkbox" value="ersatzpflege" onchange="calcBedarf()"><span data-i18n="de">Ich als Pflegeperson brauche eine Pause oder bin verhindert (Urlaub, Krankheit)</span><span data-i18n="en" hidden>I, as the family carer, need a break or am unavailable (holiday, illness)</span></label>
+                <label class="rk-check"><input type="checkbox" value="tagespflege" onchange="calcBedarf()"><span data-i18n="de">Stundenweise Betreuung tagsüber oder nachts wäre nötig</span><span data-i18n="en" hidden>Hourly supervision during the day or at night would be needed</span></label>
+                <label class="rk-check"><input type="checkbox" value="eigene-entlastung" onchange="calcBedarf()"><span data-i18n="de">Mir selbst als pflegende Person wächst es über den Kopf</span><span data-i18n="en" hidden>It's all becoming too much for me as the family carer</span></label>
+              </div>
+            </details>
           </div>
         </div>
       </div>
       <div id="rk-bedarf-result"></div>
-      <p class="footnote"><span data-i18n="de">Reinigung/Haushaltsführung und Einkaufen laufen rechtlich über den Entlastungsbetrag bzw. die Haushaltshilfe des Sozialamts — eine andere Leistungsart als die vorübergehende Ersatzpflege, die den eigentlichen Pflegeaufwand abdeckt. Alle Beträge gemäß SGB XI/SGB XII, Stand 01.01.2026. Ersetzt keine individuelle Beratung durch Pflegekasse oder Sozialamt.</span><span data-i18n="en" hidden>Cleaning/household help and grocery shopping are legally funded via the relief allowance or the social welfare office's household-help benefit — a different benefit type from temporary substitute care, which covers actual caregiving. All amounts per SGB XI/SGB XII, as of 1 Jan 2026. Does not replace individual advice from your care fund or social welfare office.</span></p>
+      <p class="footnote"><span data-i18n="de">Reinigung/Haushaltsführung, Einkaufen und Alltagsbegleitung laufen rechtlich über den Entlastungsbetrag bzw. die Haushaltshilfe des Sozialamts — eine andere Leistungsart als Ersatzpflege, Tagespflege oder Pflegehilfsmittel. Alle Beträge gemäß SGB XI/SGB XII, Stand 01.01.2026. Ersetzt keine individuelle Beratung durch Pflegekasse oder Sozialamt.</span><span data-i18n="en" hidden>Cleaning/household help, grocery shopping and everyday companionship are legally funded via the relief allowance or the social welfare office's household-help benefit — a different benefit type from respite care, day care, or care aids. All amounts per SGB XI/SGB XII, as of 1 Jan 2026. Does not replace individual advice from your care fund or social welfare office.</span></p>
     </div>
 
     <div class="next-nav">
@@ -3864,12 +3901,25 @@
     if (istBedarf) calcBedarf(); else calcEigenanteil();
   }
 
+  // Baustein fuer eine Rechner-Ergebniskachel (René-Auftrag 2026-12-05,
+  // Bedarfs-Erweiterung): reduziert die Wiederholung bei jetzt 7 moeglichen
+  // Bloecken auf einen gemeinsamen Baustein statt 7x denselben Button-Code
+  // zu duplizieren. istCallout=true nutzt die schmalere .callout-Optik
+  // (Zusatz-/Fallback-Hinweis), sonst die grosse .stat-card-Kachel.
+  function bedarfKachel(stat, label, anchor, hatVorherigenInhalt, istCallout){
+    var cls = istCallout ? 'callout callout-link' : 'stat-card stat-card-link';
+    var mt = hatVorherigenInhalt ? ' style="margin-top:14px"' : '';
+    var inner = istCallout ? label : ('<div class="stat">' + stat + '</div><div class="stat-label">' + label + '</div>');
+    return '<button type="button" class="' + cls + '"' + mt + ' onclick="jump(\'' + anchor + '\')">' + inner + '</button>';
+  }
+
   function calcBedarf(){
     // René-Fund 2026-12-04: Nutzer haben meist mehrere Bedarfe gleichzeitig --
-    // Mehrfachauswahl (Checkboxen) statt Einzelauswahl. Reinigung+Einkauf
-    // zusammen ergeben trotzdem nur EINEN Entlastungsbetrag/Haushaltshilfe-
-    // Block (dieselbe Finanzierung, keine Dopplung), Ersatzpflege ist ein
-    // eigener, unabhaengiger Block.
+    // Mehrfachauswahl (Checkboxen). Erweiterung 2026-12-05 (René-Auftrag
+    // "maximal erweitern, vorher recherchieren was ueblich gemeldet wird"):
+    // reinigung/einkauf/begleitung teilen sich weiterhin EINEN Entlastungs-
+    // betrag-Block (gleiche Finanzierung, keine Dopplung) -- die uebrigen 6
+    // Bedarfe sind je ein eigener, unabhaengiger Block.
     var checks = document.querySelectorAll('#rk-mode-bedarf input[type="checkbox"]:checked');
     var gewaehlt = Array.prototype.map.call(checks, function(c){ return c.value; });
     var out = document.getElementById('rk-bedarf-result');
@@ -3882,18 +3932,48 @@
       return;
     }
     var html = '';
-    if (gewaehlt.indexOf('reinigung') !== -1 || gewaehlt.indexOf('einkauf') !== -1){
+    if (gewaehlt.indexOf('reinigung') !== -1 || gewaehlt.indexOf('einkauf') !== -1 || gewaehlt.indexOf('begleitung') !== -1){
       html += lang === 'en'
-        ? '<button type="button" class="stat-card stat-card-link" onclick="jump(\'entlastungsbetrag\')"><div class="stat">€131</div><div class="stat-label">Relief allowance per month, all care levels (§ 45b SGB XI) — only via recognised support services, not an informal neighbour (see "Relief allowance").</div></button>' +
-          '<button type="button" class="callout callout-link" style="margin-top:14px" onclick="jump(\'haushaltshilfe-sozialamt\')">If this isn\'t enough, or doesn\'t apply (e.g. for care level 1 from 2027 under the PNOG reform): the social welfare office\'s household-help benefit can step in (§ 70 SGB XII) — income- and means-tested, but here even a neighbour or private helper can provide the care, if suitable and reasonably priced (see "Household help via the welfare office").</button>'
-        : '<button type="button" class="stat-card stat-card-link" onclick="jump(\'entlastungsbetrag\')"><div class="stat">131 €</div><div class="stat-label">Entlastungsbetrag pro Monat, alle Pflegegrade (§ 45b SGB XI) — nur über anerkannte Angebote, nicht durch einen informellen Nachbarn (siehe „Entlastungsbetrag").</div></button>' +
-          '<button type="button" class="callout callout-link" style="margin-top:14px" onclick="jump(\'haushaltshilfe-sozialamt\')">Reicht das nicht aus oder entfällt der Entlastungsbetrag (z. B. ab 2027 bei Pflegegrad 1 durch die PNOG-Reform): die Haushaltshilfe des Sozialamts kann einspringen (§ 70 SGB XII) — einkommens- und vermögensgeprüft, hier kann aber auch ein Nachbar oder eine private Hilfe tätig werden, wenn geeignet und angemessen bezahlt (siehe „Haushaltshilfe über das Sozialamt").</button>';
+        ? bedarfKachel('€131', 'Relief allowance per month, all care levels (§ 45b SGB XI) — only via recognised support services, not an informal neighbour (see "Relief allowance").', 'entlastungsbetrag', html, false)
+        : bedarfKachel('131 €', 'Entlastungsbetrag pro Monat, alle Pflegegrade (§ 45b SGB XI) — nur über anerkannte Angebote, nicht durch einen informellen Nachbarn (siehe „Entlastungsbetrag").', 'entlastungsbetrag', html, false);
+      html += lang === 'en'
+        ? bedarfKachel(null, 'If this isn\'t enough, or doesn\'t apply (e.g. for care level 1 from 2027 under the PNOG reform): the social welfare office\'s household-help benefit can step in (§ 70 SGB XII) — income- and means-tested, but here even a neighbour or private helper can provide the care, if suitable and reasonably priced (see "Household help via the welfare office").', 'haushaltshilfe-sozialamt', true, true)
+        : bedarfKachel(null, 'Reicht das nicht aus oder entfällt der Entlastungsbetrag (z. B. ab 2027 bei Pflegegrad 1 durch die PNOG-Reform): die Haushaltshilfe des Sozialamts kann einspringen (§ 70 SGB XII) — einkommens- und vermögensgeprüft, hier kann aber auch ein Nachbar oder eine private Hilfe tätig werden, wenn geeignet und angemessen bezahlt (siehe „Haushaltshilfe über das Sozialamt").', 'haushaltshilfe-sozialamt', true, true);
+    }
+    if (gewaehlt.indexOf('verbrauchsmittel') !== -1){
+      html += lang === 'en'
+        ? bedarfKachel('€42/month', 'Consumable care aids (§ 40 SGB XI) — disposable gloves, bed-protection pads, disinfectant, aprons, usually delivered as a monthly "care box"; billed directly with your care fund, no prescription needed (see "Care aids").', 'hm-verbrauch', !!html, false)
+        : bedarfKachel('42 €/Monat', 'Pflegehilfsmittel zum Verbrauch (§ 40 SGB XI) — Einmalhandschuhe, Bettschutzeinlagen, Desinfektionsmittel, Schutzschürzen, meist als monatliche „Pflegebox"; direkte Abrechnung mit der Pflegekasse, keine Verordnung nötig (siehe „Pflegehilfsmittel &amp; Wohnumfeld").', 'hm-verbrauch', !!html, false);
+    }
+    if (gewaehlt.indexOf('technische-hilfsmittel') !== -1){
+      html += lang === 'en'
+        ? bedarfKachel('Usually on loan', 'Technical care aids (§ 40 SGB XI) — care bed, rollator, toilet chair, hoist, and similar; usually provided on loan by the care fund, 10% co-payment up to €25 per item (see "Care aids").', 'hm-technik', !!html, false)
+        : bedarfKachel('Meist Leihgabe', 'Technische Pflegehilfsmittel (§ 40 SGB XI) — Pflegebett, Rollator, Toilettenstuhl, Lifter u. ä.; meist leihweise von der Pflegekasse gestellt, Zuzahlung 10&nbsp;%, höchstens 25&nbsp;€ je Hilfsmittel (siehe „Pflegehilfsmittel &amp; Wohnumfeld").', 'hm-technik', !!html, false);
+    }
+    if (gewaehlt.indexOf('hausnotruf') !== -1){
+      html += lang === 'en'
+        ? bedarfKachel('€27/month', 'Emergency call system (§ 40 para. 1 SGB XI) — plus a one-off €10.49 for connection and setup. At least care level 1 is enough; no medical prescription needed (see "Emergency call system").', 'hausnotruf', !!html, false)
+        : bedarfKachel('27 €/Monat', 'Hausnotruf (§ 40 Abs. 1 SGB XI) — plus 10,49&nbsp;€ einmalig für Anschluss und Einweisung. Mindestens Pflegegrad 1 reicht, keine ärztliche Verordnung nötig (siehe „Hausnotruf").', 'hausnotruf', !!html, false);
+    }
+    if (gewaehlt.indexOf('wohnraumanpassung') !== -1){
+      html += lang === 'en'
+        ? bedarfKachel('Up to €4,180', 'Home-adaptation grant per measure (§ 40 SGB XI) — stairlift, barrier-free bathroom, wider doorways, ramps; up to €16,720 total if several care recipients share the home (see "Care aids").', 'hm-wohnumfeld', !!html, false)
+        : bedarfKachel('Bis 4.180 €', 'Wohnumfeld-Zuschuss je Maßnahme (§ 40 SGB XI) — Treppenlift, barrierefreies Bad, Türverbreiterung, Rampen; bei mehreren Pflegebedürftigen in einer Wohnung bis zu 16.720&nbsp;€ gesamt (siehe „Pflegehilfsmittel &amp; Wohnumfeld").', 'hm-wohnumfeld', !!html, false);
     }
     if (gewaehlt.indexOf('ersatzpflege') !== -1){
-      var mt = html ? ' style="margin-top:14px"' : '';
       html += lang === 'en'
-        ? '<button type="button" class="stat-card stat-card-link"' + mt + ' onclick="jump(\'ersatzpflege\')"><div class="stat">8 weeks/year</div><div class="stat-label">Respite care (§ 39 SGB XI) — a care service or other person steps in when your regular family carer is away (holiday, illness); covers the actual caregiving, not household help. If a close relative provides it non-commercially, reimbursement is usually capped lower (see "Respite &amp; short-term care").</div></button>'
-        : '<button type="button" class="stat-card stat-card-link"' + mt + ' onclick="jump(\'ersatzpflege\')"><div class="stat">8 Wochen/Jahr</div><div class="stat-label">Verhinderungspflege (§ 39 SGB XI) — ein Pflegedienst oder eine andere Person übernimmt, wenn die gewohnte pflegende Angehörige/der Angehörige verhindert ist; deckt den Pflegeaufwand, nicht die Haushaltsführung. Erbringt eine nahe Angehörige/ein Angehöriger das nicht erwerbsmäßig, ist die Erstattung meist niedriger gedeckelt (siehe „Verhinderungs- &amp; Kurzzeitpflege").</div></button>';
+        ? bedarfKachel('8 weeks/year', 'Respite care (§ 39 SGB XI) — a care service or other person steps in when your regular family carer is away (holiday, illness); covers the actual caregiving, not household help. If a close relative provides it non-commercially, reimbursement is usually capped lower (see "Respite &amp; short-term care").', 'ersatzpflege', !!html, false)
+        : bedarfKachel('8 Wochen/Jahr', 'Verhinderungspflege (§ 39 SGB XI) — ein Pflegedienst oder eine andere Person übernimmt, wenn die gewohnte pflegende Angehörige/der Angehörige verhindert ist; deckt den Pflegeaufwand, nicht die Haushaltsführung. Erbringt eine nahe Angehörige/ein Angehöriger das nicht erwerbsmäßig, ist die Erstattung meist niedriger gedeckelt (siehe „Verhinderungs- &amp; Kurzzeitpflege").', 'ersatzpflege', !!html, false);
+    }
+    if (gewaehlt.indexOf('tagespflege') !== -1){
+      html += lang === 'en'
+        ? bedarfKachel('Depends on care level', 'Day or night care (§ 41 SGB XI) — hourly supervision at a facility, on top of the care allowance or in-kind benefit, without reducing either. Exact monthly budget depends on the care level — see the "By care level" mode above, form of care "Day care" (see "Organising care at home").', 'zuhause', !!html, false)
+        : bedarfKachel('Je nach Pflegegrad', 'Tages- oder Nachtpflege (§ 41 SGB XI) — stundenweise Betreuung in einer Einrichtung, zusätzlich zu Pflegegeld oder Sachleistung, ohne Anrechnung darauf. Genauer Monatsbetrag abhängig vom Pflegegrad — siehe oben den „Nach Pflegegrad"-Modus, Versorgungsform „Tagespflege" (siehe „Zuhause organisieren").', 'zuhause', !!html, false);
+    }
+    if (gewaehlt.indexOf('eigene-entlastung') !== -1){
+      html += lang === 'en'
+        ? bedarfKachel(null, '<strong>This isn\'t just about money.</strong> The care helpline, self-help groups (NAKOS), free care courses, and your local care support centre all offer real support for you as the family carer — most of it free, anonymous if you like, and reachable by phone (see "For family carers").', 'angehoerige-staerken', !!html, true)
+        : bedarfKachel(null, '<strong>Hier geht es nicht nur ums Geld.</strong> Pflegetelefon, Selbsthilfegruppen (NAKOS), kostenlose Pflegekurse und der Pflegestützpunkt vor Ort bieten echte Unterstützung für Sie als pflegende Person — meist kostenlos, bei Bedarf anonym, telefonisch erreichbar (siehe „Für pflegende Angehörige").', 'angehoerige-staerken', !!html, true);
     }
     out.innerHTML = html;
   }
