@@ -255,6 +255,20 @@
   .lang-ctrl button:hover{background:#B8733324}
   .lang-ctrl button[aria-pressed="true"]:hover{background:var(--primary)}
 
+  /* Rechner-Modus-Umschalter (René-Auftrag 2026-12-04, "Financial Mapping" --
+     neuer Alltagsbedarf-Modus im bestehenden Leistungs-Rechner). Identische
+     Pill-Technik wie .lang-ctrl, eigener Klassenname da breiterer Text statt
+     zweier Kuerzel. */
+  .rk-mode-ctrl{display:flex;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:99px;
+    padding:3px;margin-top:20px;max-width:fit-content}
+  .rk-mode-ctrl button{font-family:var(--font-body);font-weight:600;font-size:13.5px;color:var(--text-muted);
+    background:transparent;border:0;border-radius:99px;padding:9px 16px;cursor:pointer;-webkit-appearance:none;
+    min-height:44px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+  .rk-mode-ctrl button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+  .rk-mode-ctrl button:hover{background:#B8733324}
+  .rk-mode-ctrl button[aria-pressed="true"]:hover{background:var(--primary)}
+  @media (max-width:420px){.rk-mode-ctrl{max-width:100%}.rk-mode-ctrl button{flex:1}}
+
   .update-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
     font-family:var(--font-body);font-weight:700;font-size:13px;color:var(--text-muted);
     background:var(--surface);border:1px solid var(--line);border-radius:99px;min-height:44px;
@@ -3157,29 +3171,55 @@
 
     <h2 class="title"><span data-i18n="de">Was steht mir zu?</span><span data-i18n="en" hidden>What am I entitled to?</span></h2>
     <p class="lead"><span data-i18n="de">Pflegegrad und Versorgungsform wählen — die zustehende Leistung erscheint sofort. Dieser Rechner zeigt, was die Pflegekasse zahlt — nicht Ihren tatsächlichen Eigenanteil, der von den realen Kosten vor Ort abhängt und hier mangels Einzelfalldaten nicht seriös berechenbar ist. Reine Browser-Berechnung, es werden keine Daten übertragen oder gespeichert.</span><span data-i18n="en" hidden>Choose a care level and form of care — the benefit appears instantly. This calculator shows what the care fund pays — not your actual out-of-pocket share, which depends on real local costs and can't be reliably calculated here without case-specific data. Pure browser calculation; no data is transmitted or stored.</span></p>
-    <div class="rk-form">
-      <div class="rk-field">
-        <label for="rk-grad"><span data-i18n="de">Pflegegrad</span><span data-i18n="en" hidden>Care level</span></label>
-        <select id="rk-grad" onchange="calcEigenanteil()">
-          <option value="1" data-de="Pflegegrad 1" data-en="Care level 1">Pflegegrad 1</option>
-          <option value="2" data-de="Pflegegrad 2" data-en="Care level 2">Pflegegrad 2</option>
-          <option value="3" data-de="Pflegegrad 3" data-en="Care level 3" selected>Pflegegrad 3</option>
-          <option value="4" data-de="Pflegegrad 4" data-en="Care level 4">Pflegegrad 4</option>
-          <option value="5" data-de="Pflegegrad 5" data-en="Care level 5">Pflegegrad 5</option>
-        </select>
-      </div>
-      <div class="rk-field">
-        <label for="rk-form"><span data-i18n="de">Versorgungsform</span><span data-i18n="en" hidden>Form of care</span></label>
-        <select id="rk-form" onchange="calcEigenanteil()">
-          <option value="pflegegeld" data-de="Pflegegeld (Pflege durch Angehörige)" data-en="Care allowance (care by family)">Pflegegeld (Pflege durch Angehörige)</option>
-          <option value="sachleistung" data-de="Pflegesachleistung (ambulanter Pflegedienst)" data-en="In-kind benefit (home-care service)">Pflegesachleistung (ambulanter Pflegedienst)</option>
-          <option value="tagespflege" data-de="Tagespflege" data-en="Day care">Tagespflege</option>
-          <option value="vollstationaer" data-de="Vollstationäre Pflege" data-en="Residential care">Vollstationäre Pflege</option>
-        </select>
-      </div>
+
+    <!-- Rechner-Modus-Umschalter (René-Auftrag 2026-12-04, "Financial Mapping") --
+         zweiter Einstieg ueber den konkreten Alltagsbedarf statt nur ueber den
+         Pflegegrad, ohne den bestehenden Modus zu ersetzen. -->
+    <div class="rk-mode-ctrl" role="group" aria-label="Rechner-Modus">
+      <button type="button" id="rk-mode-grad-btn" onclick="setRechnerModus('grad')" aria-pressed="true"><span data-i18n="de">Nach Pflegegrad</span><span data-i18n="en" hidden>By care level</span></button>
+      <button type="button" id="rk-mode-bedarf-btn" onclick="setRechnerModus('bedarf')" aria-pressed="false"><span data-i18n="de">Nach Alltagsbedarf</span><span data-i18n="en" hidden>By everyday need</span></button>
     </div>
-    <div id="rk-result"></div>
-    <p class="footnote"><span data-i18n="de">Alle Beträge gemäß SGB XI, Stand 01.01.2026. Pflegegeld ist ein fester Betrag unabhängig von tatsächlichen Kosten; Pflegesachleistung und Tagespflege sind Budgets für nachgewiesenen Aufwand. Diese Berechnung ersetzt keine individuelle Beratung durch Ihre Pflegekasse.</span><span data-i18n="en" hidden>All amounts per SGB XI, as of 1 Jan 2026. The care allowance is a fixed amount regardless of actual costs; the in-kind benefit and day care are budgets for documented expenses. This calculation does not replace individual advice from your care fund.</span></p>
+
+    <div id="rk-mode-grad">
+      <div class="rk-form">
+        <div class="rk-field">
+          <label for="rk-grad"><span data-i18n="de">Pflegegrad</span><span data-i18n="en" hidden>Care level</span></label>
+          <select id="rk-grad" onchange="calcEigenanteil()">
+            <option value="1" data-de="Pflegegrad 1" data-en="Care level 1">Pflegegrad 1</option>
+            <option value="2" data-de="Pflegegrad 2" data-en="Care level 2">Pflegegrad 2</option>
+            <option value="3" data-de="Pflegegrad 3" data-en="Care level 3" selected>Pflegegrad 3</option>
+            <option value="4" data-de="Pflegegrad 4" data-en="Care level 4">Pflegegrad 4</option>
+            <option value="5" data-de="Pflegegrad 5" data-en="Care level 5">Pflegegrad 5</option>
+          </select>
+        </div>
+        <div class="rk-field">
+          <label for="rk-form"><span data-i18n="de">Versorgungsform</span><span data-i18n="en" hidden>Form of care</span></label>
+          <select id="rk-form" onchange="calcEigenanteil()">
+            <option value="pflegegeld" data-de="Pflegegeld (Pflege durch Angehörige)" data-en="Care allowance (care by family)">Pflegegeld (Pflege durch Angehörige)</option>
+            <option value="sachleistung" data-de="Pflegesachleistung (ambulanter Pflegedienst)" data-en="In-kind benefit (home-care service)">Pflegesachleistung (ambulanter Pflegedienst)</option>
+            <option value="tagespflege" data-de="Tagespflege" data-en="Day care">Tagespflege</option>
+            <option value="vollstationaer" data-de="Vollstationäre Pflege" data-en="Residential care">Vollstationäre Pflege</option>
+          </select>
+        </div>
+      </div>
+      <div id="rk-result"></div>
+      <p class="footnote"><span data-i18n="de">Alle Beträge gemäß SGB XI, Stand 01.01.2026. Pflegegeld ist ein fester Betrag unabhängig von tatsächlichen Kosten; Pflegesachleistung und Tagespflege sind Budgets für nachgewiesenen Aufwand. Diese Berechnung ersetzt keine individuelle Beratung durch Ihre Pflegekasse.</span><span data-i18n="en" hidden>All amounts per SGB XI, as of 1 Jan 2026. The care allowance is a fixed amount regardless of actual costs; the in-kind benefit and day care are budgets for documented expenses. This calculation does not replace individual advice from your care fund.</span></p>
+    </div>
+
+    <div id="rk-mode-bedarf" hidden>
+      <div class="rk-form" style="grid-template-columns:1fr">
+        <div class="rk-field">
+          <label for="rk-bedarf"><span data-i18n="de">Wofür brauchen Sie Unterstützung?</span><span data-i18n="en" hidden>What do you need support with?</span></label>
+          <select id="rk-bedarf" onchange="calcBedarf()">
+            <option value="reinigung" data-de="Reinigung / Haushaltsführung" data-en="Cleaning / running the household">Reinigung / Haushaltsführung</option>
+            <option value="einkauf" data-de="Einkaufen" data-en="Grocery shopping">Einkaufen</option>
+            <option value="ersatzpflege" data-de="Vorübergehende Ersatzpflege (Urlaub/Krankheit der Pflegeperson)" data-en="Temporary substitute care (caregiver's holiday/illness)">Vorübergehende Ersatzpflege (Urlaub/Krankheit der Pflegeperson)</option>
+          </select>
+        </div>
+      </div>
+      <div id="rk-bedarf-result"></div>
+      <p class="footnote"><span data-i18n="de">Reinigung/Haushaltsführung und Einkaufen laufen rechtlich über den Entlastungsbetrag bzw. die Haushaltshilfe des Sozialamts — eine andere Leistungsart als die vorübergehende Ersatzpflege, die den eigentlichen Pflegeaufwand abdeckt. Alle Beträge gemäß SGB XI/SGB XII, Stand 01.01.2026. Ersetzt keine individuelle Beratung durch Pflegekasse oder Sozialamt.</span><span data-i18n="en" hidden>Cleaning/household help and grocery shopping are legally funded via the relief allowance or the social welfare office's household-help benefit — a different benefit type from temporary substitute care, which covers actual caregiving. All amounts per SGB XI/SGB XII, as of 1 Jan 2026. Does not replace individual advice from your care fund or social welfare office.</span></p>
+    </div>
 
     <div class="next-nav">
       <button type="button" class="next-btn" onclick="jump('fahrplan')">
@@ -3647,11 +3687,12 @@
       search.placeholder = lang === 'en' ? 'Search for a topic, e.g. emergency call, protected assets, GdB …' : 'Thema suchen, z. B. Hausnotruf, Schonvermögen, GdB …';
       search.setAttribute('aria-label', lang === 'en' ? 'Search topics' : 'Themen durchsuchen');
     }
-    document.querySelectorAll('#rk-grad option, #rk-form option').forEach(function(opt){
+    document.querySelectorAll('#rk-grad option, #rk-form option, #rk-bedarf option').forEach(function(opt){
       var text = lang === 'en' ? opt.getAttribute('data-en') : opt.getAttribute('data-de');
       if (text) opt.textContent = text;
     });
     if (document.getElementById('rk-result')) calcEigenanteil();
+    if (document.getElementById('rk-bedarf-result')) calcBedarf();
   }
 
   function setTextSize(direction){
@@ -3767,6 +3808,46 @@
       if (form !== 'vollstationaer'){
         html += '<div class="callout" style="margin-top:14px">Zusätzlich steht Ihnen unabhängig davon der Entlastungsbetrag von 131 € im Monat zu (§ 45b SGB XI, siehe „Entlastungsbetrag").</div>';
       }
+    }
+    out.innerHTML = html;
+  }
+
+  // Rechner-Modus-Umschalter + Alltagsbedarf-Modus (René-Auftrag 2026-12-04,
+  // "Financial Mapping" -- zweiter Einstieg in denselben Rechner ueber den
+  // konkreten Alltagsbedarf statt ueber den Pflegegrad). Nutzt ausschliesslich
+  // bereits an anderer Stelle in dieser Datei verifizierte Zahlen/Paragraphen
+  // (Entlastungsbetrag-Thema, Haushaltshilfe-Sozialamt-Thema, Ersatzpflege-
+  // Thema) -- keine neue Rechtsbehauptung.
+  function setRechnerModus(modus){
+    var gradBox = document.getElementById('rk-mode-grad');
+    var bedarfBox = document.getElementById('rk-mode-bedarf');
+    var gradBtn = document.getElementById('rk-mode-grad-btn');
+    var bedarfBtn = document.getElementById('rk-mode-bedarf-btn');
+    if (!gradBox || !bedarfBox || !gradBtn || !bedarfBtn) return;
+    var istBedarf = modus === 'bedarf';
+    gradBox.hidden = istBedarf;
+    bedarfBox.hidden = !istBedarf;
+    gradBtn.setAttribute('aria-pressed', istBedarf ? 'false' : 'true');
+    bedarfBtn.setAttribute('aria-pressed', istBedarf ? 'true' : 'false');
+    if (istBedarf) calcBedarf(); else calcEigenanteil();
+  }
+
+  function calcBedarf(){
+    var bedarf = document.getElementById('rk-bedarf').value;
+    var out = document.getElementById('rk-bedarf-result');
+    if (!out) return;
+    var lang = document.documentElement.lang === 'en' ? 'en' : 'de';
+    var html = '';
+    if (bedarf === 'reinigung' || bedarf === 'einkauf'){
+      html = lang === 'en'
+        ? '<div class="stat-card"><div class="stat">€131</div><div class="stat-label">Relief allowance per month, all care levels (§ 45b SGB XI) — covers recognised support services for cleaning, shopping, and everyday help (see "Relief allowance").</div></div>' +
+          '<div class="callout" style="margin-top:14px">If this isn\'t enough, or doesn\'t apply (e.g. for care level 1 from 2027 under the PNOG reform): the social welfare office\'s household-help benefit can step in (§ 66 SGB XII) — income- and means-tested, but with no fixed cap on the actual, necessary costs (see "Household help via the welfare office").</div>'
+        : '<div class="stat-card"><div class="stat">131 €</div><div class="stat-label">Entlastungsbetrag pro Monat, alle Pflegegrade (§ 45b SGB XI) — abrechenbar über anerkannte Angebote für Reinigung, Einkauf und Alltagshilfe (siehe „Entlastungsbetrag").</div></div>' +
+          '<div class="callout" style="margin-top:14px">Reicht das nicht aus oder entfällt der Entlastungsbetrag (z. B. ab 2027 bei Pflegegrad 1 durch die PNOG-Reform): die Haushaltshilfe des Sozialamts kann einspringen (§ 66 SGB XII) — einkommens- und vermögensgeprüft, aber ohne starren Höchstbetrag für die tatsächlichen, notwendigen Kosten (siehe „Haushaltshilfe über das Sozialamt").</div>';
+    } else if (bedarf === 'ersatzpflege'){
+      html = lang === 'en'
+        ? '<div class="stat-card"><div class="stat">8 weeks/year</div><div class="stat-label">Respite care (§ 39 SGB XI) — a care service or other person steps in when your regular family carer is away (holiday, illness). This is a different benefit from the relief allowance: it covers the actual caregiving, not household help.</div></div>'
+        : '<div class="stat-card"><div class="stat">8 Wochen/Jahr</div><div class="stat-label">Verhinderungspflege (§ 39 SGB XI) — ein Pflegedienst oder eine andere Person übernimmt, wenn die gewohnte pflegende Angehörige/der Angehörige verhindert ist (Urlaub, Krankheit). Eine andere Leistungsart als der Entlastungsbetrag: sie deckt den eigentlichen Pflegeaufwand, nicht die Haushaltsführung.</div></div>';
     }
     out.innerHTML = html;
   }
@@ -4278,6 +4359,7 @@
     onScroll();
   })();
   calcEigenanteil();
+  calcBedarf();
   renderErschoepfungsQuiz('de');
   renderErschoepfungsQuiz('en');
   checkAenderungen();
