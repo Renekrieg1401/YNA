@@ -20,6 +20,8 @@
 
 > **Lauf 2026-12-05:** Keine Änderung nachweisbar. bundestag.de per WebFetch nicht erreichbar (Host nicht in Netzwerk-Allowlist der Session), WebSearch lieferte keine Beschlussempfehlung/Lesungstermine. Stand unverändert: Ausschussabschluss 09.12.2026 steht noch aus. Kein index.html-Eingriff.
 
+> **Lauf 2026-12-06:** Keine Änderung nachweisbar. bundestag.de weiterhin nicht erreichbar (Host nicht in Netzwerk-Allowlist), WebSearch fand keine PNOG-Beschlussempfehlung/Lesung. Ausschussabschluss 09.12.2026 steht noch aus. Kein index.html-Eingriff.
+
 ## Letzter verifizierter Stand: 2026-12-04
 
 **Gesetzentwurf:** Entwurf eines Gesetzes zur Neuordnung der Pflegeversicherung
