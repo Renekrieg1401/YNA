@@ -22,6 +22,8 @@
 
 > **Lauf 2026-12-06:** Keine Änderung nachweisbar. bundestag.de weiterhin nicht erreichbar (Host nicht in Netzwerk-Allowlist), WebSearch fand keine PNOG-Beschlussempfehlung/Lesung. Ausschussabschluss 09.12.2026 steht noch aus. Kein index.html-Eingriff.
 
+> **Lauf 2026-12-11:** bundestag.de weiterhin per WebFetch nicht erreichbar (DNS/Allowlist). Nur WebSearch: Treffer auf bundestag.de-Textarchiv `.../textarchiv/2026/kw50-de-pflegeneuordnung-1243524` (Seite zur Sitzungswoche KW50 existiert, Inhalt NICHT gelesen) sowie Sekundärmeldung (pflege-helfer24.de), Ausschuss habe das geänderte PNOG verabschiedet und der Bundestag stimme am Freitag (11.12.2026) in 2./3. Lesung ab; Bundesrat voraussichtlich 18.12.2026. NICHT amtlich verifiziert — Verfahrensstand oben bleibt unverändert. Gesetz NICHT vollständig verabschiedet (Bundesrat steht aus) → kein index.html-Eingriff, kein PR. Nächster Lauf: Textarchiv-Seite + Plenarprotokoll + Bundesrat 18.12. prüfen.
+
 ## Letzter verifizierter Stand: 2026-12-04
 
 **Gesetzentwurf:** Entwurf eines Gesetzes zur Neuordnung der Pflegeversicherung
