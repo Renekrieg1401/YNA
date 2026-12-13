@@ -26,6 +26,8 @@
 
 > **Lauf 2026-12-12:** bundestag.de weiterhin nicht erreichbar (DNS/Allowlist). WebSearch: keine amtliche Bestätigung der 2./3. Lesung (11.12.) oder der Bundesratsbefassung (18.12.); nur Vorab-Presse. Verfahrensstand unverändert, Gesetz NICHT vollständig verabschiedet → kein index.html-Eingriff, kein PR. Nächster Lauf: Plenarprotokoll + Bundesrat 18.12. prüfen.
 
+> **Lauf 2026-12-13:** bundestag.de weiterhin nicht erreichbar (DNS/Allowlist). WebSearch: weiterhin nur Vorab-Presse (2./3. Lesung geplant 11.12., Bundesrat 18.12.); keine amtliche Bestätigung des Bundestagsbeschlusses oder der Bundesratsbefassung auffindbar. Verfahrensstand unverändert, Gesetz NICHT vollständig verabschiedet → kein index.html-Eingriff, kein PR. Nächster Lauf: Plenarprotokoll + Bundesrat 18.12. prüfen.
+
 ## Letzter verifizierter Stand: 2026-12-04
 
 **Gesetzentwurf:** Entwurf eines Gesetzes zur Neuordnung der Pflegeversicherung
