@@ -28,6 +28,8 @@
 
 > **Lauf 2026-12-13:** bundestag.de weiterhin nicht erreichbar (DNS/Allowlist). WebSearch: weiterhin nur Vorab-Presse (2./3. Lesung geplant 11.12., Bundesrat 18.12.); keine amtliche Bestätigung des Bundestagsbeschlusses oder der Bundesratsbefassung auffindbar. Verfahrensstand unverändert, Gesetz NICHT vollständig verabschiedet → kein index.html-Eingriff, kein PR. Nächster Lauf: Plenarprotokoll + Bundesrat 18.12. prüfen.
 
+> **Lauf 2026-12-18:** Amtlich bestätigt (bundesgesundheitsministerium.de, Pressemitteilung „Bundestag beschließt Pflegeneuordnungsgesetz"): Bundestag hat das PNOG am 11.12.2026 beschlossen (2./3. Lesung); Gesetzesbeschluss = BR-Drucksache 727/26. Bundesrat-Plenarsitzung (1071.) am 18.12.2026 steht laut bundesrat.de-Vorschau an; Ausschussempfehlungen: Vermittlungsausschuss NICHT anrufen / Gesetz passieren lassen. ERGEBNIS der BR-Sitzung noch nicht amtlich auffindbar (bundestag.de weiterhin nicht erreichbar). Gesetz damit NOCH NICHT vollständig verabschiedet → kein index.html-Eingriff, kein PR. Nächster Lauf: Bundesrat-Beschluss 18.12. (bundesrat.de Plenarprotokoll/Beschluss zu 727/26) + BGBl-Verkündung prüfen; bei Zustimmung/Passieren-Lassen PR mit Textvorschlag DE+EN erarbeiten.
+
 ## Letzter verifizierter Stand: 2026-12-04
 
 **Gesetzentwurf:** Entwurf eines Gesetzes zur Neuordnung der Pflegeversicherung
