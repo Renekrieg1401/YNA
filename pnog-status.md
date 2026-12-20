@@ -32,6 +32,8 @@
 
 > **Lauf 2026-12-19:** WebSearch: BR-Drs. 727/26 (Gesetzesbeschluss BT 11.12.2026, 116. Sitzung) und 727/1/26 (Ausschussempfehlungen) auffindbar; ERGEBNIS der BR-Sitzung vom 18.12. weiterhin NICHT amtlich auffindbar (bundesrat.de nicht in Netzwerk-Allowlist, bundestag.de nicht erreichbar). Gesetz NOCH NICHT vollständig verabschiedet → kein index.html-Eingriff, kein PR. Nächster Lauf: BR-Beschluss zu 727/26 + BGBl-Verkündung prüfen.
 
+> **Lauf 2026-12-20:** WebSearch: weiterhin kein amtlicher Nachweis des BR-Ergebnisses vom 18.12. (nur BR-Drs. 727/1/26, 727/2/26 auffindbar; bundesrat.de nicht in Netzwerk-Allowlist). Gesetz NOCH NICHT nachweislich vollständig verabschiedet → kein index.html-Eingriff, kein PR. Nächster Lauf: BR-Beschluss/BGBl-Verkündung prüfen.
+
 ## Letzter verifizierter Stand: 2026-12-04
 
 **Gesetzentwurf:** Entwurf eines Gesetzes zur Neuordnung der Pflegeversicherung
