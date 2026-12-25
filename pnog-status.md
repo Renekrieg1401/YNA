@@ -34,6 +34,8 @@
 
 > **Lauf 2026-12-20:** WebSearch: weiterhin kein amtlicher Nachweis des BR-Ergebnisses vom 18.12. (nur BR-Drs. 727/1/26, 727/2/26 auffindbar; bundesrat.de nicht in Netzwerk-Allowlist). Gesetz NOCH NICHT nachweislich vollständig verabschiedet → kein index.html-Eingriff, kein PR. Nächster Lauf: BR-Beschluss/BGBl-Verkündung prüfen.
 
+> **Lauf 2026-12-25:** WebSearch: Presse/Verbände (Paritätischer, AOK, Ärzteblatt, Ärzte Zeitung, Berliner Zeitung, Haufe) melden übereinstimmend, der Bundesrat habe das PNOG am 18.12.2026 im 2. Durchgang gebilligt, Vermittlungsausschuss NICHT angerufen; Inkrafttreten überwiegend 01.01.2027, einzelne Beitragsänderungen 2028. Beschlussdrucksache BR 727/26 (B) existiert (dserver.bundestag.de/brd/2026/0727-26B.pdf), Inhalt per WebFetch NICHT lesbar (dserver.bundestag.de nicht in Netzwerk-Allowlist). Keine BGBl-Verkündung auffindbar. Amtlich daher noch NICHT bestätigt → kein index.html-Eingriff, kein PR. Nächster Lauf: BR-Beschluss 727/26 (B) + BGBl-Verkündung amtlich prüfen; sobald bestätigt, PR mit Textvorschlag DE+EN.
+
 ## Letzter verifizierter Stand: 2026-12-04
 
 **Gesetzentwurf:** Entwurf eines Gesetzes zur Neuordnung der Pflegeversicherung
