@@ -36,6 +36,8 @@
 
 > **Lauf 2026-12-25:** WebSearch: Presse/Verbände (Paritätischer, AOK, Ärzteblatt, Ärzte Zeitung, Berliner Zeitung, Haufe) melden übereinstimmend, der Bundesrat habe das PNOG am 18.12.2026 im 2. Durchgang gebilligt, Vermittlungsausschuss NICHT angerufen; Inkrafttreten überwiegend 01.01.2027, einzelne Beitragsänderungen 2028. Beschlussdrucksache BR 727/26 (B) existiert (dserver.bundestag.de/brd/2026/0727-26B.pdf), Inhalt per WebFetch NICHT lesbar (dserver.bundestag.de nicht in Netzwerk-Allowlist). Keine BGBl-Verkündung auffindbar. Amtlich daher noch NICHT bestätigt → kein index.html-Eingriff, kein PR. Nächster Lauf: BR-Beschluss 727/26 (B) + BGBl-Verkündung amtlich prüfen; sobald bestätigt, PR mit Textvorschlag DE+EN.
 
+> **Lauf 2026-12-26:** WebSearch-Treffer zitiert aus der amtlichen BR-Beschlussdrucksache 727/26 (B): Bundesrat hat in der 1071. Sitzung am 18.12.2026 beschlossen, zum BT-Gesetz vom 11.12.2026 KEINEN Antrag nach Art. 77 Abs. 2 GG (Vermittlungsausschuss) zu stellen, plus Entschließung (Prüfung Schnittstelle SGB XI/XII, Länder-Mehrbelastung). Das Gesetz ist damit parlamentarisch durch (Bundestag + Bundesrat). Volltext von dserver.bundestag.de per WebFetch weiterhin NICHT lesbar (Host nicht in Allowlist), gesetze-im-internet.de lieferte 503; BGBl-Verkündung nicht auffindbar (Haufe/Paritätischer: noch nicht verkündet). Endgültiger Gesetzestext (insb. Entlastungsbetrag PG 1, Verhinderungspflege) daher nicht amtlich einsehbar → KEIN index.html-Textvorschlag/PR in diesem Lauf. Nächster Lauf: BGBl-Verkündung (recht.bund.de / bgbl.de) + Gesetzestext prüfen, dann PR DE+EN.
+
 ## Letzter verifizierter Stand: 2026-12-04
 
 **Gesetzentwurf:** Entwurf eines Gesetzes zur Neuordnung der Pflegeversicherung
